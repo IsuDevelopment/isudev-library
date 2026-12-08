@@ -12,7 +12,10 @@ plugin.
 ## Golden rules
 
 - **Blocks always render in PHP.** Leaf blocks `save: () => null`; containers
-  save `<InnerBlocks.Content />` and receive it as `$content`.
+  save `<InnerBlocks.Content />` and receive it as `$content` — never a
+  `useBlockProps.save()` div, which `render.php` would wrap a second time.
+  Five containers did until 1.20; they keep `savedWrapperDeprecation()` and
+  `Utils\unwrap_saved_wrapper()` for content saved then.
 - **`Loader` is the only caller of `register_block_type()`.** A `block.php`
   returns a descriptor and registers nothing.
 - **Utils stay testable.** `tools/check.php` requires `includes/utils/*` and other
@@ -135,7 +138,8 @@ consumer rules plus a generated catalog of blocks, extensions and hooks.
 - `src/utils/` — shared JS: editor helpers and the front-end slider wrapper
   (`src/utils/slider/`).
 - `includes/utils/` — shared pure-ish PHP: `array.php`, `icon.php`,
-  `slider.php` (slider shell markup).
+  `slider.php` (slider shell markup), `saved-wrapper.php` (legacy saved
+  wrapper of containers).
 - `src/admin/` — React panel.
 - `tools/check.php` + `tools/checks/` — plain-PHP checks for pure functions.
 - `e2e/` — Playwright + axe.

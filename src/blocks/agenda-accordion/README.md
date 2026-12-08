@@ -31,6 +31,22 @@ closed again. A theme can change this in `isudev.json` — see the guide.
 **An item's content never shows.** The item has no inner blocks — its
 trigger renders disabled, since there is nothing to expand.
 
+## Saved markup
+
+Only the inner blocks are saved to `post_content` (`save()` returns
+`<InnerBlocks.Content />`); `render.php` builds the one wrapper. Up to 1.19.x
+`save()` also stored a `<div class="wp-block-isudev-agenda-accordion">`, which nested a second
+wrapper inside the first on the page. Content saved then:
+
+- **Editor:** valid through `savedWrapperDeprecation()`
+  (`src/utils/saved-wrapper-deprecation.js`); the div is gone after the next save.
+- **Front end, until then:** `render.php` strips the div with
+  `IsuDevLibrary\Utils\unwrap_saved_wrapper()` (`includes/utils/saved-wrapper.php`,
+  exact class-token match; checked in `tools/checks/56-saved-wrapper.php`).
+
+If a page still shows two nested wrappers, the div lost its
+`wp-block-isudev-agenda-accordion` class; open and save the post.
+
 ## Related
 
 - [Agenda Item](../agenda-accordion-item/README.md) — the child block

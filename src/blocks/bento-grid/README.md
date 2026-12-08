@@ -29,6 +29,22 @@ Dragging a card's edge (see [Bento Card](../bento-card/README.md)) past the
 grid's current column count for that breakpoint automatically increases the
 grid's own column count to fit it.
 
+## Saved markup
+
+Only the inner blocks are saved to `post_content` (`save()` returns
+`<InnerBlocks.Content />`); `render.php` builds the one wrapper. Up to 1.19.x
+`save()` also stored a `<div class="wp-block-isudev-bento-grid">`, which nested a second
+wrapper inside the first on the page (so the cards were not grid items). Content saved then:
+
+- **Editor:** valid through `savedWrapperDeprecation()`
+  (`src/utils/saved-wrapper-deprecation.js`); the div is gone after the next save.
+- **Front end, until then:** `render.php` strips the div with
+  `IsuDevLibrary\Utils\unwrap_saved_wrapper()` (`includes/utils/saved-wrapper.php`,
+  exact class-token match; checked in `tools/checks/56-saved-wrapper.php`).
+
+If a page still shows two nested wrappers, the div lost its
+`wp-block-isudev-bento-grid` class; open and save the post.
+
 ## Related
 
 - [Bento Card](../bento-card/README.md) — the child block

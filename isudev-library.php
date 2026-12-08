@@ -59,6 +59,7 @@ if ( $isudev_library_self_updates && class_exists( PucFactory::class ) && ( is_a
 require_once PATH . 'includes/utils/array.php';
 require_once PATH . 'includes/utils/icon.php';
 require_once PATH . 'includes/utils/slider.php';
+require_once PATH . 'includes/utils/saved-wrapper.php';
 require_once PATH . 'includes/config.php';
 require_once PATH . 'includes/variations.php';
 require_once PATH . 'includes/class-registry.php';

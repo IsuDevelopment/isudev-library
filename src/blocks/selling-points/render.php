@@ -14,12 +14,20 @@ declare( strict_types = 1 );
 namespace IsuDevLibrary\Blocks\SellingPoints;
 
 use function IsuDevLibrary\Config\get_block_config;
+use function IsuDevLibrary\Utils\saved_wrapper_id;
+use function IsuDevLibrary\Utils\unwrap_saved_wrapper;
 
 defined( 'ABSPATH' ) || exit;
 
 $block_name = 'isudev/selling-points';
 
-$content = unwrap_legacy_saved_wrapper( $content );
+// Core renders a dynamic block's anchor only from WordPress 7.0, and posts saved
+// before then keep it only in the legacy wrapper's id.
+$anchor = isset( $attributes['anchor'] ) && \is_string( $attributes['anchor'] ) && '' !== $attributes['anchor']
+	? $attributes['anchor']
+	: saved_wrapper_id( $content, 'wp-block-isudev-selling-points' );
+
+$content = unwrap_saved_wrapper( $content, 'wp-block-isudev-selling-points' );
 
 if ( '' === \trim( $content ) ) {
 	return;
@@ -29,8 +37,6 @@ $namespace = isset( $attributes['_namespace'] ) && \is_string( $attributes['_nam
 
 $default_span = sanitize_default_span( get_block_config( $block_name, 'defaultColumns', 12, $namespace ), 12 );
 $animate_in   = ! empty( $attributes['animateIn'] );
-// Core renders a dynamic block's anchor only from WordPress 7.0; the plugin supports 6.7.
-$anchor = isset( $attributes['anchor'] ) && \is_string( $attributes['anchor'] ) ? $attributes['anchor'] : '';
 
 $wrapper_attributes = \get_block_wrapper_attributes(
 	array(

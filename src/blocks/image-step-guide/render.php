@@ -14,8 +14,18 @@ declare( strict_types = 1 );
 namespace IsuDevLibrary\Blocks\ImageStepGuide;
 
 use function IsuDevLibrary\Config\get_block_config;
+use function IsuDevLibrary\Utils\saved_wrapper_id;
+use function IsuDevLibrary\Utils\unwrap_saved_wrapper;
 
 defined( 'ABSPATH' ) || exit;
+
+// Core renders a dynamic block's anchor only from WordPress 7.0, and posts saved
+// before then keep it only in the legacy wrapper's id.
+$anchor = isset( $attributes['anchor'] ) && \is_string( $attributes['anchor'] ) && '' !== $attributes['anchor']
+	? $attributes['anchor']
+	: saved_wrapper_id( $content, 'wp-block-isudev-image-step-guide' );
+
+$content = unwrap_saved_wrapper( $content, 'wp-block-isudev-image-step-guide' );
 
 $block_name = 'isudev/image-step-guide';
 
@@ -32,6 +42,7 @@ $use_lightbox      = ! $lightbox_disabled && ! empty( $attributes['useImageLight
 
 $wrapper_args = array(
 	'class' => \implode( ' ', \array_map( '\sanitize_html_class', wrapper_classes( $display_style, $use_lightbox ) ) ),
+	'id'    => $anchor,
 );
 
 if ( $use_lightbox ) {

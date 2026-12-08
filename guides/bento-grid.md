@@ -108,7 +108,9 @@ wp.hooks.addFilter(
 
 ## CSS custom properties
 
-The grid sets these on its own wrapper; cards and child styles read them:
+The grid sets these on its own wrapper, `div.isudev-bento-grid`, whose direct
+children are the cards (since 1.20, see the block README → *Saved markup*);
+cards and child styles read them:
 
 | Property | Set by | Description |
 | --- | --- | --- |

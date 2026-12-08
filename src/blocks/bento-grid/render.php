@@ -13,7 +13,11 @@ declare( strict_types = 1 );
 
 namespace IsuDevLibrary\Blocks\BentoGrid;
 
+use function IsuDevLibrary\Utils\unwrap_saved_wrapper;
+
 defined( 'ABSPATH' ) || exit;
+
+$content = unwrap_saved_wrapper( $content, 'wp-block-isudev-bento-grid' );
 
 /*
  * Every card rendered nothing, or none was ever inserted (the variation

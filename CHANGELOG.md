@@ -11,6 +11,13 @@
   duplicated). `save()` now returns only `<InnerBlocks.Content />`. A block
   deprecation keeps old content valid in the editor and drops the div on the
   next save; until then `render.php` strips it on the front end.
+- **Same double wrapper in Bento Grid, Bento Card, Agenda Accordion and
+  Image Step Guide.** Their `save()` stored the same div, so on the page the
+  bento cards and the grid-display steps were not grid items, and bento cards
+  carried their colour, background, padding and min-height twice. Fixed the
+  same way; the deprecation (`src/utils/saved-wrapper-deprecation.js`) and the
+  unwrap (`IsuDevLibrary\Utils\unwrap_saved_wrapper()`,
+  `includes/utils/saved-wrapper.php`) are shared by all five blocks.
 - **Selling Points: widths at any gap.** The 60-column grid subtracted 59
   column gaps from the row (0.33px columns at a 20px gap in 1200px), and it
   overflowed once the gaps outgrew the row. Points are now a wrapping flex
@@ -28,9 +35,14 @@
   Themes that worked around either bug in CSS (e.g. `display: contents` on
   the inner wrapper, own flex sizing) can drop that. Guide:
   `guides/selling-points.md` → *Layout*.
-- Selling Points: `anchor` is a comment attribute declared in `block.json`,
-  and `render.php` outputs it, so the HTML anchor survives the wrapper-free
-  save on WordPress 6.7–6.9 too (core renders it itself from 7.0).
+- Selling Points and Image Step Guide: `anchor` is a comment attribute
+  declared in `block.json`, and `render.php` outputs it, so the HTML anchor
+  survives the wrapper-free save on WordPress 6.7–6.9 too (core renders it
+  itself from 7.0). Posts saved on 6.x keep their anchor only in the old
+  div's id; `render.php` falls back to it until they are re-saved.
+- Themes that styled the inner saved div of any of the five blocks
+  (`.isudev-… > .wp-block-isudev-…`) must target the one wrapper instead; its
+  children are now the inner blocks.
 
 ## 1.19.2 — 2026-11-10
 

@@ -34,23 +34,20 @@ sets `column-gap` on the wrapper directly makes points too wide.
 
 ## Saved markup
 
-Only the points are saved to `post_content` (`save()` returns
+Only the inner blocks are saved to `post_content` (`save()` returns
 `<InnerBlocks.Content />`); `render.php` builds the one wrapper. Up to 1.19.x
-`save()` also stored a `<div class="wp-block-isudev-selling-points">`, which
-put a second wrapper inside the first on the page:
+`save()` also stored a `<div class="wp-block-isudev-selling-points">`, which nested a second
+wrapper inside the first on the page (so the grid styles hit the wrong element). Content saved then:
 
-- **Editor:** a deprecation (`deprecated.js`) accepts the old markup and
-  drops the div; the post loses it the next time it is saved.
-- **Front end, until then:** `render.php` strips that div
-  (`unwrap_legacy_saved_wrapper()`, matched by the exact class token).
-- **Anchor:** declared in `block.json` as a comment attribute, because there is
-  no saved element to read an `id` from. The deprecation still reads the old
-  `id`, and `render.php` passes the anchor to
-  `get_block_wrapper_attributes()` itself, since core only does that for dynamic
-  blocks from WordPress 7.0.
-
-Relies on core: `get_block_wrapper_attributes()` (its `id` merge) and
-block validation with `deprecated`.
+- **Editor:** valid through `savedWrapperDeprecation()`
+  (`src/utils/saved-wrapper-deprecation.js`); the div is gone after the next save.
+- **Front end, until then:** `render.php` strips the div with
+  `IsuDevLibrary\Utils\unwrap_saved_wrapper()` (`includes/utils/saved-wrapper.php`,
+  exact class-token match; checked in `tools/checks/56-saved-wrapper.php`).
+- **Anchor:** a comment attribute declared in `block.json`, since there is no
+  saved element to read an `id` from. `render.php` outputs it (core does so for
+  dynamic blocks only from WordPress 7.0) and, for posts saved before 7.0,
+  falls back to the old div's id (`saved_wrapper_id()`).
 
 ## When something looks wrong
 
@@ -61,7 +58,7 @@ block validation with `deprecated`.
 - **Two nested wrappers on the page:** the content was saved before 1.20
   and `render.php` did not recognise the div. Open and save the post, or
   check that the div still carries the `wp-block-isudev-selling-points` class.
-- **Check:** `tools/checks/140-selling-points.php` covers the unwrap. On a
+- **Check:** `tools/checks/56-saved-wrapper.php` covers the unwrap. On a
   page, `.isudev-selling-points` must have the points as its direct children.
 
 ## Related

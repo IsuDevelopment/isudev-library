@@ -13,7 +13,11 @@ declare( strict_types = 1 );
 
 namespace IsuDevLibrary\Blocks\BentoCard;
 
+use function IsuDevLibrary\Utils\unwrap_saved_wrapper;
+
 defined( 'ABSPATH' ) || exit;
+
+$content = unwrap_saved_wrapper( $content, 'wp-block-isudev-bento-card' );
 
 $grid_column = isset( $attributes['gridColumn'] ) && \is_array( $attributes['gridColumn'] ) ? $attributes['gridColumn'] : array();
 $grid_row    = isset( $attributes['gridRow'] ) && \is_array( $attributes['gridRow'] ) ? $attributes['gridRow'] : array();

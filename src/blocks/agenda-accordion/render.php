@@ -14,8 +14,11 @@ declare( strict_types = 1 );
 namespace IsuDevLibrary\Blocks\AgendaAccordion;
 
 use function IsuDevLibrary\Config\get_block_config;
+use function IsuDevLibrary\Utils\unwrap_saved_wrapper;
 
 defined( 'ABSPATH' ) || exit;
+
+$content = unwrap_saved_wrapper( $content, 'wp-block-isudev-agenda-accordion' );
 
 $block_name = 'isudev/agenda-accordion';
 

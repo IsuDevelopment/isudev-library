@@ -43,25 +43,3 @@ function wrapper_classes( bool $animate_in ): array {
 
 	return $classes;
 }
-
-/**
- * Strip the wrapper div that save() put around the points up to 1.19.x. Pure.
- *
- * Posts not re-saved since still carry it; render.php adds its own wrapper.
- * Matched by the exact class token, so a point (`wp-block-isudev-selling-point`)
- * is never mistaken for it.
- *
- * @param string $content Rendered inner content.
- * @return string The points alone.
- */
-function unwrap_legacy_saved_wrapper( string $content ): string {
-	if ( ! \preg_match( '#^\s*<div\b([^>]*)>(.*)</div>\s*$#s', $content, $matches ) ) {
-		return $content;
-	}
-
-	if ( ! \preg_match( '#\bclass="(?:[^"]*\s)?wp-block-isudev-selling-points(?:\s[^"]*)?"#', $matches[1] ) ) {
-		return $content;
-	}
-
-	return $matches[2];
-}

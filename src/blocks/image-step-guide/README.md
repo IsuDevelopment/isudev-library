@@ -47,6 +47,26 @@ or the theme has set `imageLightbox.disable` in `isudev.json`.
 **A step has no image.** An empty step shows a placeholder block instead of a
 broken image — pick one from the Step's own media control.
 
+## Saved markup
+
+Only the inner blocks are saved to `post_content` (`save()` returns
+`<InnerBlocks.Content />`); `render.php` builds the one wrapper. Up to 1.19.x
+`save()` also stored a `<div class="wp-block-isudev-image-step-guide">`, which nested a second
+wrapper inside the first on the page (so in grid display the steps were not grid items). Content saved then:
+
+- **Editor:** valid through `savedWrapperDeprecation()`
+  (`src/utils/saved-wrapper-deprecation.js`); the div is gone after the next save.
+- **Front end, until then:** `render.php` strips the div with
+  `IsuDevLibrary\Utils\unwrap_saved_wrapper()` (`includes/utils/saved-wrapper.php`,
+  exact class-token match; checked in `tools/checks/56-saved-wrapper.php`).
+- **Anchor:** a comment attribute declared in `block.json`, since there is no
+  saved element to read an `id` from. `render.php` outputs it (core does so for
+  dynamic blocks only from WordPress 7.0) and, for posts saved before 7.0,
+  falls back to the old div's id (`saved_wrapper_id()`).
+
+If a page still shows two nested wrappers, the div lost its
+`wp-block-isudev-image-step-guide` class; open and save the post.
+
 ## Related
 
 - [Step](../image-step-guide-step/README.md) — the child block

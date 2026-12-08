@@ -152,7 +152,8 @@ Renamed from the source's `dekode-image-step-guide*` classes to
 
 - Root: `isudev-image-step-guide`, `is-display-{list|grid}`,
   `has-lightbox-images` when the lightbox is on
-- `isudev-image-step-guide__items` (the inner-blocks container)
+- `isudev-image-step-guide__items` (the inner-blocks container; the steps are
+  its direct children since 1.20, see the block README → *Saved markup*)
 
 ### `isudev/image-step-guide-step` (child)
 

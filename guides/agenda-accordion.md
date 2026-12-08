@@ -90,7 +90,8 @@ survive a block rename.
 ### `isudev/agenda-accordion` (wrapper)
 
 - Root: `isudev-agenda-accordion`, with `data-allow-multiple` /
-  `data-allow-toggle` attributes read by `view.js`
+  `data-allow-toggle` attributes read by `view.js`; the items are its direct
+  children (since 1.20, see the block README → *Saved markup*)
 
 ### `isudev/agenda-accordion-item` (child)
 
