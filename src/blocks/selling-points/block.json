@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "isudev/selling-points",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"title": "Selling Points",
 	"category": "design",
 	"icon": "grid-view",
@@ -17,7 +17,11 @@
 		"headingLevel": { "type": "number", "default": 2 },
 		"iconSize": { "type": "number", "default": 28 },
 		"animateIn": { "type": "boolean", "default": false },
-		"renderTitlesAsHeadings": { "type": "boolean", "default": false }
+		"renderTitlesAsHeadings": { "type": "boolean", "default": false },
+		"anchor": {
+			"type": "string",
+			"description": "A comment attribute, not sourced from the saved id: save() outputs no wrapper (WordPress < 7.0 would lose it)."
+		}
 	},
 	"providesContext": {
 		"isudev/sellingPointsHeadingLevel": "headingLevel",

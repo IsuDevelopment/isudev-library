@@ -12,7 +12,7 @@ covers which of the settings below a theme can turn off entirely.
 
 | Setting | Where | Default | What it does |
 | --- | --- | --- | --- |
-| **Width** | Block toolbar | Default (the grid's own span) | Overrides this point's column span: 20% / 25% / 33.33% / 50% / 75% / 100%. |
+| **Width** | Block toolbar | Default (the grid's own span) | Overrides this point's share of the row: 20% / 25% / 33.33% / 50% / 75% / 100%, column gaps included in the maths. |
 | The link | Block toolbar (link icon) | none | Makes the whole point a link. Unlink to remove it. |
 | The icon | Canvas, when shown | none | Pick one from the shared icon registry. |
 | **Show icon** | Toolbar or Sidebar → *Settings* | on | Hides the icon without clearing which one is picked. |

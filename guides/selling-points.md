@@ -52,7 +52,7 @@ Every key is optional; the values above are the built-in defaults.
 | `features.hasBadge` | `boolean` | `true` | point (editor only) | Whether the badge toggle is offered. Existing badge text still renders even if later turned off, same caveat as the description. |
 | `iconSize` | `int` | `28` | point | Icon size in pixels, editor and frontend, when the wrapper doesn't already provide one through `isudev/sellingPointsIconSize` block context. |
 | `imageSize` | `string` | `medium_large` | point | WordPress image size used for the point's image. |
-| `defaultColumns` | `int` | `12` | wrapper | The column span (out of 60) every point uses unless it picks its own Width. |
+| `defaultColumns` | `int` | `12` | wrapper | The span (out of 60) every point uses unless it picks its own Width: `12` is a fifth of the row, `20` a third, `30` a half. |
 | `template` | `array` | three points | wrapper (editor only) | The blocks inserted into a new grid, as `[name, attributes]` tuples. |
 
 A malformed value never breaks the editor: `features.allowedIcons` and
@@ -137,6 +137,33 @@ block rename.
 - `isudev-selling-point__icon`, `isudev-selling-point__badge`,
   `isudev-selling-point__figure`, `isudev-selling-point__title`,
   `isudev-selling-point__description`, `isudev-selling-point__link`
+
+### Layout
+
+Since 1.20 the wrapper is a wrapping flex row, not a 60-column grid. The
+grid subtracted 59 column gaps from every row, so at a 20px gap a 1200px row
+had 0.33px columns, and wider gaps or narrower rows overflowed.
+
+- A point's width is
+  `share × 100% − gap × (1 − share)`, where `share` is
+  `--isudev-selling-point-share`: `--isudev-selling-point-default-span / 60`
+  by default (the wrapper sets the span inline from `defaultColumns`), and
+  `0.2`, `0.25`, `1/3`, `0.5`, `0.75` or `1` for `is-size-*`. Points whose
+  shares add up to 1 fill a row exactly, whatever the gap.
+- The gap must come from `--isudev-selling-points-spacing-column-gap`
+  (theme.json `custom.isudev-selling-points.spacing.column-gap`, or the
+  property on the wrapper). A `column-gap` set directly on the wrapper is
+  not in the width maths.
+- Below 782px every point has share `1`.
+- A theme may set `--isudev-selling-point-share` on a point for a width the
+  sizes do not offer. Pre-1.20 `grid-column` / `grid-template-columns`
+  overrides no longer have any effect.
+
+### Markup
+
+The page has exactly one wrapper, `div.isudev-selling-points`, with the
+points as its direct children. Content saved before 1.20 carried a second
+wrapper inside it; see the block README → *Saved markup*.
 
 ## No stylesheet on the point block
 

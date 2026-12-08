@@ -1,15 +1,9 @@
 /* Selling Points Block — editor-only affordances. */
 
 .isudev-selling-points .block-list-appender {
-	grid-column: 1 / -1;
+	align-self: center;
+	flex: 0 0 auto;
 	position: unset;
-}
-
-@media (min-width: 782px) {
-
-	.isudev-selling-points .block-list-appender {
-		grid-column: span 4;
-	}
 }
 
 /* The point's IconSelect on the canvas: once an icon is picked, show only the

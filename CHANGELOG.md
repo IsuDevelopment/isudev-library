@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.20.0 — 2026-12-08
+
+### Fixed
+
+- **Selling Points: one wrapper.** `save()` stored a
+  `div.wp-block-isudev-selling-points` around the points and `render.php`
+  wrapped that again, so the grid styles applied to the outer div while the
+  points sat in the inner one (with any anchor `id` and colour classes
+  duplicated). `save()` now returns only `<InnerBlocks.Content />`. A block
+  deprecation keeps old content valid in the editor and drops the div on the
+  next save; until then `render.php` strips it on the front end.
+- **Selling Points: widths at any gap.** The 60-column grid subtracted 59
+  column gaps from the row (0.33px columns at a 20px gap in 1200px), and it
+  overflowed once the gaps outgrew the row. Points are now a wrapping flex
+  row sized as `share × 100% − gap × (1 − share)`, so spans and
+  `is-size-20|25|33|50|75|100` stay exact at any gap.
+
+### Changed
+
+- Selling Points layout (theme-facing): `display: flex` instead of a grid,
+  with each point's width from `--isudev-selling-point-share`. Theme rules
+  that set `grid-column` on points or `grid-template-columns` on the wrapper
+  no longer apply; set `--isudev-selling-point-share` instead. Set the gap
+  through `--isudev-selling-points-spacing-column-gap` (theme.json
+  `custom.isudev-selling-points.spacing.column-gap`), not `column-gap`.
+  Themes that worked around either bug in CSS (e.g. `display: contents` on
+  the inner wrapper, own flex sizing) can drop that. Guide:
+  `guides/selling-points.md` → *Layout*.
+- Selling Points: `anchor` is a comment attribute declared in `block.json`,
+  and `render.php` outputs it, so the HTML anchor survives the wrapper-free
+  save on WordPress 6.7–6.9 too (core renders it itself from 7.0).
+
 ## 1.19.2 — 2026-11-10
 
 ### Fixed

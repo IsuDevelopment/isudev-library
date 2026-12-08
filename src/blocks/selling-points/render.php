@@ -19,6 +19,8 @@ defined( 'ABSPATH' ) || exit;
 
 $block_name = 'isudev/selling-points';
 
+$content = unwrap_legacy_saved_wrapper( $content );
+
 if ( '' === \trim( $content ) ) {
 	return;
 }
@@ -27,11 +29,14 @@ $namespace = isset( $attributes['_namespace'] ) && \is_string( $attributes['_nam
 
 $default_span = sanitize_default_span( get_block_config( $block_name, 'defaultColumns', 12, $namespace ), 12 );
 $animate_in   = ! empty( $attributes['animateIn'] );
+// Core renders a dynamic block's anchor only from WordPress 7.0; the plugin supports 6.7.
+$anchor = isset( $attributes['anchor'] ) && \is_string( $attributes['anchor'] ) ? $attributes['anchor'] : '';
 
 $wrapper_attributes = \get_block_wrapper_attributes(
 	array(
 		'class' => \implode( ' ', \array_map( '\sanitize_html_class', wrapper_classes( $animate_in ) ) ),
 		'style' => \sprintf( '--isudev-selling-point-default-span: %d;', $default_span ),
+		'id'    => $anchor,
 	)
 );
 
