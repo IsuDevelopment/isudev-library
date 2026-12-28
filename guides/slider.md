@@ -12,6 +12,10 @@ galleries, logo strips…). Two halves:
 That keeps the Embla API in one file, so upgrading Embla (see *Embla v9*
 below) touches only `src/utils/slider/`.
 
+The control button's look lives in `src/utils/slider/_button.scss`, which
+`slider.scss` and the `core-video-autoplay` extension both `@use`. Changing
+`.isudev-slider__button` changes both.
+
 First consumer: `isudev/google-reviews` (see `guides/google-reviews.md`).
 
 ## Why it is bundled per block, not a shared handle

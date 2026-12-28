@@ -112,6 +112,7 @@ front end the moment it loads.
 | [Accordion toggle icons](extensions/core-accordion-custom-icons/README.md) | Core blocks | — |
 | [Accordion FAQ structured data](extensions/core-accordion-faq-schema/README.md) | Core blocks | — |
 | [Accordion links](extensions/core-accordion-hash-navigation/README.md) | Core blocks | — |
+| [Video autoplay with a pause button](extensions/core-video-autoplay/README.md) | Core blocks | — |
 | [Disable XML-RPC](extensions/disable-xmlrpc/README.md) | Security | — |
 | [Disable application passwords](extensions/disable-application-passwords/README.md) | Security | — |
 | [Hide author archives and user lists](extensions/redirect-authors/README.md) | Security | — |

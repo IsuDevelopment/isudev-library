@@ -3781,3 +3781,34 @@ msgstr ""
 msgctxt "block description"
 msgid "Content hidden behind a button and shown when a visitor clicks it."
 msgstr ""
+
+#: extensions/core-video-autoplay/extension.php:3
+msgid "Video autoplay with a pause button"
+msgstr ""
+
+#: extensions/core-video-autoplay/extension.php:15
+msgid "Adds a setting to the core Video block: the video plays muted only while it is on screen, with a play/pause button next to the caption. Visitors who prefer reduced motion start it themselves."
+msgstr ""
+
+#: extensions/core-video-autoplay/hooks.php:102
+msgid "Play video"
+msgstr ""
+
+#: extensions/core-video-autoplay/hooks.php:103
+msgid "Pause video"
+msgstr ""
+
+#: build/extensions/core-video-autoplay/editor.js:1
+#: extensions/core-video-autoplay/src/editor.js:48
+msgid "Autoplay on screen"
+msgstr ""
+
+#: build/extensions/core-video-autoplay/editor.js:1
+#: extensions/core-video-autoplay/src/editor.js:52
+msgid "Play while on screen, with a pause button"
+msgstr ""
+
+#: build/extensions/core-video-autoplay/editor.js:1
+#: extensions/core-video-autoplay/src/editor.js:56
+msgid "On the site the video plays muted while it is visible and stops when it is not. The button appears next to the caption. Replaces the block's own \"Autoplay\"."
+msgstr ""
