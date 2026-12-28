@@ -5,7 +5,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'isudev/agenda-accordion',
-		'version' => '1.0.0',
+		'version' => '1.1.0',
 		'title' => 'Agenda Accordion',
 		'category' => 'design',
 		'icon' => 'list-view',
@@ -98,7 +98,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'isudev/bento-card',
-		'version' => '1.0.0',
+		'version' => '1.1.0',
 		'title' => 'Bento Card',
 		'parent' => array(
 			'isudev/bento-grid'
@@ -172,7 +172,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'isudev/bento-grid',
-		'version' => '1.0.0',
+		'version' => '1.1.0',
 		'title' => 'Bento Grid',
 		'category' => 'design',
 		'icon' => 'grid-view',
@@ -685,7 +685,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'isudev/image-step-guide',
-		'version' => '1.0.0',
+		'version' => '1.1.0',
 		'title' => 'Image Step Guide',
 		'category' => 'widgets',
 		'icon' => 'images-alt2',
@@ -726,6 +726,10 @@ return array(
 			'useImageLightbox' => array(
 				'type' => 'boolean',
 				'default' => false
+			),
+			'anchor' => array(
+				'type' => 'string',
+				'description' => 'A comment attribute, not sourced from the saved id: save() outputs no wrapper (WordPress < 7.0 would lose it).'
 			)
 		),
 		'providesContext' => array(
@@ -1159,7 +1163,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'isudev/selling-points',
-		'version' => '1.0.0',
+		'version' => '1.1.0',
 		'title' => 'Selling Points',
 		'category' => 'design',
 		'icon' => 'grid-view',
@@ -1186,6 +1190,10 @@ return array(
 			'renderTitlesAsHeadings' => array(
 				'type' => 'boolean',
 				'default' => false
+			),
+			'anchor' => array(
+				'type' => 'string',
+				'description' => 'A comment attribute, not sourced from the saved id: save() outputs no wrapper (WordPress < 7.0 would lose it).'
 			)
 		),
 		'providesContext' => array(
