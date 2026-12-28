@@ -98,6 +98,7 @@ Off until enabled (admin panel or `isudev.json` → `library.extensions.{slug}.e
 | `core-accordion-custom-icons` | Accordion toggle icons | blocks | [README](../extensions/core-accordion-custom-icons/README.md) |
 | `core-accordion-faq-schema` | Accordion FAQ structured data | blocks | [README](../extensions/core-accordion-faq-schema/README.md) |
 | `core-accordion-hash-navigation` | Accordion links | blocks | [README](../extensions/core-accordion-hash-navigation/README.md) |
+| `core-video-autoplay` | Video autoplay with a pause button | blocks | [README](../extensions/core-video-autoplay/README.md) |
 | `disable-application-passwords` | Disable application passwords | security | [README](../extensions/disable-application-passwords/README.md) |
 | `disable-block-directory` | Disable the block directory | editor | [README](../extensions/disable-block-directory/README.md) |
 | `disable-comments` | Disable comments | content | [README](../extensions/disable-comments/README.md) |

@@ -3915,3 +3915,34 @@ msgstr "Rozwijana treść"
 msgctxt "block description"
 msgid "Content hidden behind a button and shown when a visitor clicks it."
 msgstr "Treść ukryta za przyciskiem, pokazywana po jego kliknięciu."
+
+#: extensions/core-video-autoplay/extension.php:3
+msgid "Video autoplay with a pause button"
+msgstr "Autostart wideo z przyciskiem pauzy"
+
+#: extensions/core-video-autoplay/extension.php:15
+msgid "Adds a setting to the core Video block: the video plays muted only while it is on screen, with a play/pause button next to the caption. Visitors who prefer reduced motion start it themselves."
+msgstr "Dodaje ustawienie do bloku Wideo: film odtwarza się bez dźwięku tylko wtedy, gdy jest na ekranie, a przy podpisie ma przycisk odtwarzania i pauzy. Osoby, które wolą ograniczone animacje, uruchamiają go same."
+
+#: extensions/core-video-autoplay/hooks.php:102
+msgid "Play video"
+msgstr "Odtwórz film"
+
+#: extensions/core-video-autoplay/hooks.php:103
+msgid "Pause video"
+msgstr "Zatrzymaj film"
+
+#: build/extensions/core-video-autoplay/editor.js:1
+#: extensions/core-video-autoplay/src/editor.js:48
+msgid "Autoplay on screen"
+msgstr "Autostart na ekranie"
+
+#: build/extensions/core-video-autoplay/editor.js:1
+#: extensions/core-video-autoplay/src/editor.js:52
+msgid "Play while on screen, with a pause button"
+msgstr "Odtwarzaj na ekranie, z przyciskiem pauzy"
+
+#: build/extensions/core-video-autoplay/editor.js:1
+#: extensions/core-video-autoplay/src/editor.js:56
+msgid "On the site the video plays muted while it is visible and stops when it is not. The button appears next to the caption. Replaces the block's own \"Autoplay\"."
+msgstr "Na stronie film odtwarza się bez dźwięku, gdy go widać, i zatrzymuje się, gdy znika z ekranu. Przycisk pojawia się przy podpisie. Zastępuje własne ustawienie automatycznego odtwarzania w tym bloku."

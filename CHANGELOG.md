@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Extension `core-video-autoplay`** (off by default): a toggle on the core
+  Video block that plays the video muted only while it is on screen and puts a
+  play/pause button next to the caption. A visitor's pause survives scrolling;
+  with reduced motion the video starts only from the button. The button is the
+  shared slider button and follows the `--isudev-slider-button-*` properties.
+
+### Changed
+
+- The slider's control button styles moved to `src/utils/slider/_button.scss`,
+  shared with that extension. Classes and custom properties are unchanged.
+
 ## 1.20.0 — 2026-12-08
 
 ### Fixed

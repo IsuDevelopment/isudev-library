@@ -12,6 +12,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { expect } = require('@playwright/test');
 
 /**
  * Resolve admin credentials.
@@ -79,4 +80,28 @@ async function loginAsAdmin(page) {
 	return true;
 }
 
-module.exports = { adminCredentials, hasAdminCredentials, loginAsAdmin };
+/**
+ * REST call as the logged-in admin.
+ *
+ * @param {import('@playwright/test').Page} page   Logged-in page.
+ * @param {string}                          method HTTP method.
+ * @param {string}                          route  Route below /wp-json/.
+ * @param {Object}                          data   JSON body.
+ * @return {Promise<Object>} Decoded response.
+ */
+async function rest(page, method, route, data) {
+	const nonce = await page.evaluate(() =>
+		fetch('/wp-admin/admin-ajax.php?action=rest-nonce').then((r) =>
+			r.text()
+		)
+	);
+	const response = await page.request.fetch(`/wp-json/${route}`, {
+		method,
+		headers: { 'X-WP-Nonce': nonce },
+		data,
+	});
+	expect(response.ok(), `${method} ${route}`).toBeTruthy();
+	return response.json();
+}
+
+module.exports = { adminCredentials, hasAdminCredentials, loginAsAdmin, rest };

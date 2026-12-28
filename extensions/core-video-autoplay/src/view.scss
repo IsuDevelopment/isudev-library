@@ -1,0 +1,28 @@
+/* Front end only. The button itself is the shared slider button. */
+@use "../../../src/utils/slider/button";
+
+:where(.isudev-video) :where(figcaption, .isudev-video__bar) {
+	align-items: center;
+	display: flex;
+	gap: var(--isudev-slider-controls-gap);
+	justify-content: space-between;
+}
+
+:where(.isudev-video) :where(.isudev-video__bar) {
+	justify-content: flex-end;
+	margin-block-start: var(--isudev-slider-controls-gap);
+}
+
+.isudev-video__button {
+	flex: none;
+}
+
+/* Without the script the button would do nothing; its space stays reserved. */
+.isudev-video:not(.is-ready) .isudev-video__button {
+	visibility: hidden;
+}
+
+.isudev-video:not(.is-playing) .isudev-video__icon-pause,
+.isudev-video.is-playing .isudev-video__icon-play {
+	display: none;
+}

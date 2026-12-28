@@ -29,6 +29,7 @@ rename, a plugin integration. Each one is a directory here, switchable from
 | [Accordion toggle icons](core-accordion-custom-icons/README.md) | Core blocks | — |
 | [Accordion FAQ structured data](core-accordion-faq-schema/README.md) | Core blocks | — |
 | [Accordion links](core-accordion-hash-navigation/README.md) | Core blocks | — |
+| [Video autoplay with a pause button](core-video-autoplay/README.md) | Core blocks | — |
 | [Disable XML-RPC](disable-xmlrpc/README.md) | Security | — |
 | [Disable application passwords](disable-application-passwords/README.md) | Security | — |
 | [Hide author archives and user lists](redirect-authors/README.md) | Security | — |
