@@ -145,7 +145,8 @@
 	transform: translateY(0);
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* scripting: none — view.js would never add .is-visible. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
 
 	.isudev-selling-points.has-animate-in .isudev-selling-point {
 		opacity: 1;

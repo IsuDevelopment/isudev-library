@@ -21,11 +21,12 @@ $content = unwrap_saved_wrapper( $content, 'wp-block-isudev-bento-card' );
 
 $grid_column = isset( $attributes['gridColumn'] ) && \is_array( $attributes['gridColumn'] ) ? $attributes['gridColumn'] : array();
 $grid_row    = isset( $attributes['gridRow'] ) && \is_array( $attributes['gridRow'] ) ? $attributes['gridRow'] : array();
+$columns     = isset( $block->context['isudev/bentoColumns'] ) && \is_array( $block->context['isudev/bentoColumns'] ) ? $block->context['isudev/bentoColumns'] : array();
 
 $wrapper_attributes = \get_block_wrapper_attributes(
 	array(
 		'class' => 'isudev-bento-card',
-		'style' => card_style( $grid_column, $grid_row ),
+		'style' => card_style( $grid_column, $grid_row, $columns ),
 	)
 );
 

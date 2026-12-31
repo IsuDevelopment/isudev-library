@@ -106,6 +106,10 @@ class Nav_Walker extends \Walker_Nav_Menu {
 			$atts .= ' rel="' . \esc_attr( $item->xfn ) . '"';
 		}
 
+		if ( ! empty( $item->current ) ) {
+			$atts .= ' aria-current="page"';
+		}
+
 		// Native menu-item Description field (Screen Options), not custom meta.
 		$description = isset( $item->description ) ? (string) $item->description : '';
 
@@ -123,6 +127,7 @@ class Nav_Walker extends \Walker_Nav_Menu {
 
 		// Re-apply core's the_title filter, exactly as Walker_Nav_Menu does.
 		$title = \apply_filters( 'the_title', $item->title, $item->ID ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook, not plugin-defined.
+		$title = \wp_strip_all_tags( (string) $title );
 
 		// Top-level item with a submenu panel.
 		if ( $has_panel ) {

@@ -46,8 +46,9 @@ $wrapper_args = array(
 );
 
 if ( $use_lightbox ) {
-	// Read by view.js's lightbox close button; get_block_wrapper_attributes() escapes it.
+	// Read by view.js's lightbox; get_block_wrapper_attributes() escapes it.
 	$wrapper_args['data-lightbox-close-label'] = \__( 'Close', 'isudev-library' );
+	$wrapper_args['data-lightbox-open-label']  = \__( 'Enlarge image', 'isudev-library' );
 }
 
 $wrapper_attributes = \get_block_wrapper_attributes( $wrapper_args );

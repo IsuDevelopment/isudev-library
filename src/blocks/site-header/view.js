@@ -29,6 +29,14 @@ function initDisclosure(header) {
 		if (toggle) {
 			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 		}
+		const panel = li.querySelector('.isudev-nav__panel');
+		if (open && panel) {
+			// The mobile accordion animates max-height, which needs a number.
+			panel.style.setProperty(
+				'--isudev-nav-panel-height',
+				panel.scrollHeight + 'px'
+			);
+		}
 	};
 
 	const closeAll = (except) => {
@@ -45,14 +53,22 @@ function initDisclosure(header) {
 			return;
 		}
 
-		toggle.addEventListener('click', () => {
+		let openedByHover = false;
+
+		toggle.addEventListener('click', (event) => {
 			const isOpen = li.classList.contains('is-open');
 			closeAll(li);
-			setOpen(li, !isOpen);
+			// The pointer that clicks has just opened the panel by hovering
+			// (taps do that too), so the first click keeps it open.
+			// detail is 0 for keyboard and scripted clicks.
+			const keepOpen = openedByHover && event.detail > 0;
+			openedByHover = false;
+			setOpen(li, !isOpen || keepOpen);
 		});
 
 		li.addEventListener('mouseenter', () => {
 			if (DESKTOP_MQ.matches) {
+				openedByHover = !li.classList.contains('is-open');
 				closeAll(li);
 				setOpen(li, true);
 			}
@@ -80,6 +96,18 @@ function initDisclosure(header) {
 				event.preventDefault();
 			}
 		});
+	});
+
+	// A panel opened by hover, with focus elsewhere, must close on Escape too
+	// (WCAG 1.4.13).
+	header.ownerDocument.addEventListener('keydown', (event) => {
+		if (
+			DESKTOP_MQ.matches &&
+			event.key === 'Escape' &&
+			!event.defaultPrevented
+		) {
+			closeAll(null);
+		}
 	});
 
 	header.ownerDocument.addEventListener('click', (event) => {

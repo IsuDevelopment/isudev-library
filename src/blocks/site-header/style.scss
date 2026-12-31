@@ -231,10 +231,18 @@
 .isudev-header.is-white:not(.is-scrolled) {
 	background: transparent;
 
-	.isudev-header__logo,
-	.isudev-nav__link,
-	.isudev-nav__toggle {
+	.isudev-header__inner > .isudev-header__logo,
+	.isudev-header__burger {
 		color: var(--isudev-color-bg);
+	}
+
+	/* Desktop only: the mobile drawer has its own, light background. */
+	@media (min-width: 62rem) {
+
+		.isudev-nav__link,
+		.isudev-nav__toggle {
+			color: var(--isudev-color-bg);
+		}
 	}
 }
 
@@ -250,6 +258,27 @@
 
 	.isudev-header__inner {
 		padding: var(--isudev-space-sm);
+	}
+
+	/* A backdrop-filter on the header would become the containing block of the
+	   fixed drawer inside it and shrink it to the bar's height, so the blur
+	   moves to a layer behind the bar. */
+	.isudev-header {
+		isolation: isolate;
+	}
+
+	.isudev-header.is-scrolled {
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			-webkit-backdrop-filter: blur(var(--isudev-blur));
+			backdrop-filter: blur(var(--isudev-blur));
+		}
 	}
 
 	.isudev-header__logo img,
@@ -323,19 +352,24 @@
 	.isudev-header__nav {
 		position: fixed;
 		inset: 0 0 0 auto;
+		box-sizing: border-box;
 		width: 100%;
 		flex-direction: column;
+		align-items: stretch;
 		justify-content: flex-start;
 		gap: 0;
 		padding: var(--isudev-space-sm);
 		background: var(--isudev-color-bg);
 		overflow-y: auto;
 		transform: translateX(100%);
-		transition: transform 0.3s ease;
+		visibility: hidden; /* keeps the closed drawer out of the tab order */
+		transition: transform 0.3s ease, visibility 0s linear 0.3s;
 	}
 
 	.isudev-header.is-drawer-open .isudev-header__nav {
 		transform: translateX(0);
+		visibility: visible;
+		transition: transform 0.3s ease, visibility 0s;
 		z-index: 110;
 	}
 
@@ -411,7 +445,7 @@
 	}
 
 	.isudev-nav__item.is-open .isudev-nav__panel {
-		max-height: 40rem;
+		max-height: max(40rem, var(--isudev-nav-panel-height, 0px));
 		visibility: visible;
 		border-left: 2px solid var(--isudev-color-accent);
 		margin-block: 0 var(--isudev-space-sm);

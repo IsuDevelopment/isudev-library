@@ -1,5 +1,50 @@
 # Changelog
 
+## 1.22.0 — 2026-12-31
+
+### Added
+
+- **Admin panel:** search on *Blocks* and *Extensions*, "Used in N places" with
+  links for every block, and a question before switching off a block that is in
+  use (only then). Inner blocks are collapsed, the open tab is remembered in the
+  address, and the *Settings* tab is now *Diagnostics*, which is what it shows.
+- **REST `GET /isudev-library/v1/usage`:** where each block is used.
+- **Site Header:** a block theme's navigation menu can be the source, the logo is
+  picked from the media library, and the editor shows the real logo and menu.
+- **Image Step Guide:** images enlarge from the keyboard too, at full size.
+- **Agenda Accordion:** a link to an item's anchor, or to anything inside it,
+  opens it, also when followed on the same page.
+
+### Fixed
+
+- **Security: Card Excerpt** showed the beginning of password-protected posts.
+- **Updates:** a release without its zip no longer makes sites install GitHub's
+  source archive, which has no `vendor/` and ended self-updates.
+- **Site Header:** the mobile drawer was cut to the header's height on a scrolled
+  page; its links could be reached with Tab while closed; white-header colours
+  leaked into the drawer; a click on a hover-opened submenu closed it; submenus
+  taller than the screen could not be scrolled; tags showed in menu titles.
+- **Nested blocks:** an accordion inside an accordion item, and a toggle inside a
+  toggle, now open. Accordion items with only an image or video open as well.
+- **Toggle Content, Social Share:** the same double wrapper as fixed elsewhere in
+  1.20.0, with the same deprecation, so saved posts stay valid.
+- **Toggle Content:** default button texts follow the site's language.
+- **Bento Grid:** a card wider than the grid at a breakpoint no longer overflows.
+- **Social Share:** links have an `href` that works without JavaScript or with
+  popups blocked; "copied" shows only after copying worked.
+- **Selling Points:** no link inside a link; animated points are visible without
+  JavaScript.
+- **Image Step Guide:** no grey box in a step without an image.
+- **Skip links extension:** a second, core skip link no longer appears on
+  WordPress 7.
+- **Panel:** an invalid client email is reported instead of dropped silently.
+
+### Changed
+
+- Image Step Guide (theme-facing): the lightbox is a `<dialog>`; a step without
+  an image has `has-no-image` and no `__media`; `__media-placeholder` is gone.
+- Selling Point (theme-facing): the link text is plain text, not an `<a>`.
+
 ## 1.21.0 — 2026-12-29
 
 ### Added

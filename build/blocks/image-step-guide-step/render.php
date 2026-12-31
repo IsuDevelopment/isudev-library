@@ -50,13 +50,18 @@ $label_html = $show_label
 	: '';
 
 $wrapper_attributes = \get_block_wrapper_attributes(
-	array( 'class' => 'isudev-image-step-guide-step' )
+	array( 'class' => 'isudev-image-step-guide-step' . ( $rendered['has_image'] ? '' : ' has-no-image' ) )
 );
 
+// Without an image the text takes the whole step; visitors have no use for an empty box.
+$media_html = $rendered['has_image']
+	? \sprintf( '<div class="isudev-image-step-guide-step__media">%s</div>', $rendered['html'] )
+	: '';
+
 $markup = \sprintf(
-	'<div %1$s><div class="isudev-image-step-guide-step__media">%2$s</div><div class="isudev-image-step-guide-step__content">%3$s<div class="isudev-image-step-guide-step__content-inner">%4$s</div></div></div>',
+	'<div %1$s>%2$s<div class="isudev-image-step-guide-step__content">%3$s<div class="isudev-image-step-guide-step__content-inner">%4$s</div></div></div>',
 	$wrapper_attributes,
-	$rendered['html'],
+	$media_html,
 	$label_html,
 	$content
 );

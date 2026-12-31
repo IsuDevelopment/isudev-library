@@ -23,8 +23,11 @@
 		"logoSource": { "type": "string", "default": "site" },
 		"logoUrl": { "type": "string", "default": "" },
 		"sticky": { "type": "boolean", "default": true },
-		"whiteHeaderBodyClass": { "type": "string", "default": "is-white-header" },
-		"ariaLabel": { "type": "string", "default": "Main" }
+		"whiteHeaderBodyClass": {
+			"type": "string",
+			"default": "is-white-header"
+		},
+		"ariaLabel": { "type": "string", "default": "" }
 	},
 	"editorScript": "file:./index.js",
 	"style": "file:./style-index.css",

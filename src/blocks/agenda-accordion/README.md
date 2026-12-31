@@ -26,10 +26,17 @@ closed again. A theme can change this in `isudev.json` — see the guide.
 | `Up` / `Down` arrow | Moves focus to the previous / next trigger, wrapping around. |
 | `Home` / `End` | Moves focus to the first / last trigger. |
 
+## Linking to an item
+
+The address gets the opened item's hash. An item opens on page load, and when a
+link on the same page is followed, for its own hash, its HTML anchor, or an
+anchor on anything inside it. An accordion inside an item works on its own.
+
 ## Troubleshooting
 
-**An item's content never shows.** The item has no inner blocks — its
-trigger renders disabled, since there is nothing to expand.
+**An item's content never shows.** The item has nothing to show — its trigger
+renders disabled. Text, images, videos, embeds and form fields all count as
+content (`has_visible_content()`).
 
 ## Saved markup
 

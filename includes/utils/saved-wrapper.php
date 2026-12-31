@@ -50,12 +50,19 @@ function match_saved_wrapper( string $content, string $class_name ): ?array {
  *
  * @param string $content    Rendered inner content passed to render.php.
  * @param string $class_name The block's generated class.
+ * @param string $live_class A class only the rendered block carries. Required for a block that
+ *                           may directly hold another of its own type, so that a lone nested
+ *                           block is not taken for the saved wrapper.
  * @return string
  */
-function unwrap_saved_wrapper( string $content, string $class_name ): string {
+function unwrap_saved_wrapper( string $content, string $class_name, string $live_class = '' ): string {
 	$match = match_saved_wrapper( $content, $class_name );
 
-	return null === $match ? $content : $match['inner'];
+	if ( null === $match || ( '' !== $live_class && false !== \strpos( $match['attributes'], $live_class ) ) ) {
+		return $content;
+	}
+
+	return $match['inner'];
 }
 
 /**
@@ -66,10 +73,15 @@ function unwrap_saved_wrapper( string $content, string $class_name ): string {
  *
  * @param string $content    Rendered inner content passed to render.php.
  * @param string $class_name The block's generated class.
+ * @param string $live_class See unwrap_saved_wrapper().
  * @return string Decoded id; the caller escapes it again.
  */
-function saved_wrapper_id( string $content, string $class_name ): string {
+function saved_wrapper_id( string $content, string $class_name, string $live_class = '' ): string {
 	$match = match_saved_wrapper( $content, $class_name );
+
+	if ( null !== $match && '' !== $live_class && false !== \strpos( $match['attributes'], $live_class ) ) {
+		return '';
+	}
 
 	if ( null === $match || ! \preg_match( '#\bid="([^"]*)"#', $match['attributes'], $id ) ) {
 		return '';

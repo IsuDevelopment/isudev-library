@@ -50,6 +50,9 @@
       "default": false
     }
   },
+  "providesContext": {
+    "isudev/bentoColumns": "columns"
+  },
   "allowedBlocks": [
     "isudev/bento-card"
   ],

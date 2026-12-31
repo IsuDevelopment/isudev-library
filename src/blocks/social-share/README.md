@@ -25,8 +25,8 @@ which is why the inserter inside the block offers just the one option.
 | --- | --- | --- | --- |
 | **Show prefix text** | Sidebar → *Prefix settings* | off | Turns on a short piece of text next to the buttons, e.g. "Share:". |
 | **Prefix position** | Sidebar → *Prefix settings* | Before icons | `Above icons`, `Before icons` or `After icons`. Only shown once the prefix is on. |
-| The prefix text itself | Typed directly in the canvas | empty | Appears as editable text once the prefix is on. Placeholder is "Share:". Plain text only — no bold, links or formatting. |
-| **Content alignment** | Block toolbar | none | Aligns the row left, centre or right inside the block. |
+| The prefix text itself | Typed directly in the canvas | "Share:" | Editable text, filled in when the prefix is switched on. Plain text only — no bold, links or formatting. |
+| **Content alignment** | Block toolbar | centre | Aligns the row left, centre or right inside the block. |
 | **Align** (wide/full/left/right/centre) | Block toolbar → align | none | Standard WordPress block alignment. This is the block's own width, not the alignment of the row inside it. |
 
 There is no setting for the gap between the buttons or their size here — the
@@ -78,6 +78,18 @@ empty prefix renders nothing rather than an empty box.
 
 **I cannot add more buttons.** The theme has restricted `allowedNetworks` to a
 single network, which locks the set.
+
+## Saved markup
+
+Only the inner blocks are saved to `post_content` (`save()` returns
+`<InnerBlocks.Content />`); `render.php` builds the one wrapper. Up to 1.21.x
+`save()` also stored a `<div class="wp-block-isudev-social-share">`. Content saved then:
+
+- **Editor:** valid through `savedWrapperDeprecation()`; the div is gone after
+  the next save.
+- **Front end, until then:** `render.php` strips it with
+  `Utils\unwrap_saved_wrapper()` (checked in `tools/checks/56-saved-wrapper.php`).
+
 
 ## Related
 

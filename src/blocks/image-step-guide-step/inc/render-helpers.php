@@ -89,7 +89,11 @@ function render_image( array $picked ): array {
 			(int) $picked['id'],
 			'large',
 			false,
-			array( 'class' => 'isudev-image-step-guide-step__image-figure' )
+			array(
+				'class'         => 'isudev-image-step-guide-step__image-figure',
+				// The guide's lightbox shows this instead of the size picked for the column.
+				'data-full-src' => (string) \wp_get_attachment_image_url( (int) $picked['id'], 'full' ),
+			)
 		);
 	}
 
@@ -101,15 +105,8 @@ function render_image( array $picked ): array {
 		);
 	}
 
-	if ( '' === $html ) {
-		return array(
-			'html'      => '<span class="isudev-image-step-guide-step__media-placeholder" aria-hidden="true"></span>',
-			'has_image' => false,
-		);
-	}
-
 	return array(
 		'html'      => $html,
-		'has_image' => true,
+		'has_image' => '' !== $html,
 	);
 }

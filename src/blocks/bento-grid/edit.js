@@ -19,7 +19,7 @@ import {
 	RangeControl,
 	ToggleControl,
 } from '@wordpress/components';
-import { select, useDispatch } from '@wordpress/data';
+import { select, useDispatch, useSelect } from '@wordpress/data';
 import { createBlock } from '@wordpress/blocks';
 import { useCallback, useMemo, useState } from '@wordpress/element';
 import { applyFilters } from '@wordpress/hooks';
@@ -51,6 +51,14 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 	const [showGridGuide, setShowGridGuide] = useState(true);
 	const { replaceInnerBlocks, updateBlockAttributes } =
 		useDispatch('core/block-editor');
+
+	// Cards inserted by a pattern or code never went through the picker.
+	const hasCards = useSelect(
+		(selectStore) =>
+			selectStore('core/block-editor').getBlockCount(clientId) > 0,
+		[clientId]
+	);
+	const showPicker = !hasChosenVariation && !hasCards;
 
 	/**
 	 * Column count for the active breakpoint.
@@ -145,7 +153,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 		'--bento-gap-mobile': `${parseInt(gap.mobile ?? gap.desktop, 10)}px`,
 		'--bento-min-card-height': `${minCardHeight}px`,
 		display: 'grid',
-		gridTemplateColumns: `repeat(${getColumns()}, 1fr)`,
+		gridTemplateColumns: `repeat(${getColumns()}, minmax(0, 1fr))`,
 		gridAutoRows: `minmax(${minCardHeight}px, auto)`,
 		gridAutoFlow: 'dense',
 		gap: `${getGap()}px`,
@@ -161,11 +169,11 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 		{
 			allowedBlocks: ALLOWED_BLOCKS,
 			orientation: 'horizontal',
-			renderAppender: hasChosenVariation ? undefined : false,
+			renderAppender: showPicker ? false : undefined,
 		}
 	);
 
-	if (!hasChosenVariation) {
+	if (showPicker) {
 		return (
 			<div {...blockProps} style={{ display: 'block' }}>
 				<VariationPicker onSelect={onSelectVariation} />
@@ -255,7 +263,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 					<div
 						className="isudev-bento-grid__guide-overlay"
 						style={{
-							gridTemplateColumns: `repeat(${getColumns()}, 1fr)`,
+							gridTemplateColumns: `repeat(${getColumns()}, minmax(0, 1fr))`,
 							gap: `${getGap()}px`,
 						}}
 						aria-hidden="true"

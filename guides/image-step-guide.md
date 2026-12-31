@@ -128,13 +128,11 @@ comment and running it through `do_blocks()`, gated behind
 own internal markup and behaviour for the image block, which this plugin does
 not otherwise depend on anywhere.
 
-Instead, `view.js` implements a small self-contained overlay: a delegated
-click handler on `.isudev-image-step-guide.has-lightbox-images
-.isudev-image-step-guide-step__media img` builds a `<div
-class="isudev-image-step-guide-lightbox">` with the full-size image and a
-close button, appended to `<body>`, closable by Escape, an outside click, or
-the close button. No WordPress version check, no `do_blocks()`, no core block
-internals.
+Instead, `view.js` puts a button (`isudev-image-step-guide-step__enlarge`) over
+each step image and opens the full-size file (`data-full-src`) in a native modal
+`<dialog class="isudev-image-step-guide-lightbox">` appended to `<body>`. The
+browser provides the focus trap, Escape and focus return. No WordPress version
+check, no `do_blocks()`, no core block internals.
 
 Two PHP hooks the source exposed for this are gone as a result:
 `dekode-library/image-step-guide/image/size` and
@@ -157,9 +155,10 @@ Renamed from the source's `dekode-image-step-guide*` classes to
 
 ### `isudev/image-step-guide-step` (child)
 
-- Root: `isudev-image-step-guide-step`
+- Root: `isudev-image-step-guide-step`, `has-no-image` when none is chosen (the
+  `__media` element is then not rendered)
 - `isudev-image-step-guide-step__media`,
-  `isudev-image-step-guide-step__media-placeholder` (no image chosen yet)
+  `isudev-image-step-guide-step__enlarge` (the lightbox button over it)
 - `isudev-image-step-guide-step__content`,
   `isudev-image-step-guide-step__content-inner` (the step's own inner blocks)
 - `isudev-image-step-guide-step__label` — the numbered badge. The visible
@@ -168,7 +167,7 @@ Renamed from the source's `dekode-image-step-guide*` classes to
   editor iframe suppresses that counter and shows a JS-computed number instead
   so reordering steps updates the label live.
 
-### Lightbox overlay (appended to `<body>`, not scoped to the block)
+### Lightbox `<dialog>` (appended to `<body>`, not scoped to the block)
 
 - `isudev-image-step-guide-lightbox`,
   `isudev-image-step-guide-lightbox__image`,

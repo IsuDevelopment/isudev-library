@@ -1,6 +1,6 @@
 # Card Excerpt — `isudev/card-excerpt`
 
-The card's excerpt — the card's *Custom excerpt* option, else the post's written excerpt, else its content trimmed to a word count. Renders nothing with the *Hide excerpt* option.
+The card's excerpt — the card's *Custom excerpt* option, else the post's written excerpt, else its content trimmed to a word count. Renders nothing with the *Hide excerpt* option, and for a password-protected post until the visitor has entered the password.
 
 A building block for card templates (theme `parts/card-*.html`, Site Editor →
 Patterns → Cards) and for cards whose layout was detached. Theme guide:

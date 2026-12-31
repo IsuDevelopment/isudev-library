@@ -107,7 +107,7 @@ export default function Edit({ attributes, setAttributes }) {
 					value={openText}
 					allowedFormats={[]}
 					onChange={(value) => setAttributes({ openText: value })}
-					placeholder={__('Enter toggle text…', 'isudev-library')}
+					placeholder={__('Open content', 'isudev-library')}
 				/>
 				{iconName && (
 					<span className="isudev-toggle__icons" aria-hidden="true">
@@ -132,6 +132,7 @@ export default function Edit({ attributes, setAttributes }) {
 						__nextHasNoMarginBottom
 						label={__('Close text', 'isudev-library')}
 						value={closeText}
+						placeholder={__('Close content', 'isudev-library')}
 						onChange={(value) =>
 							setAttributes({ closeText: value })
 						}

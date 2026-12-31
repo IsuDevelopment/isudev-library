@@ -30,6 +30,7 @@
 
 .isudev-image-step-guide-step__media {
 	min-height: 220px;
+	position: relative;
 }
 
 .isudev-image-step-guide-step__media img {
@@ -39,12 +40,8 @@
 	object-fit: cover;
 }
 
-.isudev-image-step-guide-step__media-placeholder {
-	width: 100%;
-	height: 100%;
-	min-height: 220px;
-	display: block;
-	background: #e6ece9;
+.wp-block-isudev-image-step-guide-step.has-no-image {
+	grid-template-columns: minmax(0, 1fr);
 }
 
 .isudev-image-step-guide-step__content {
@@ -68,7 +65,8 @@
 
 .isudev-image-step-guide-step__label::after {
 	counter-increment: isudev-image-step-guide;
-	content: " " counter(isudev-image-step-guide);
+	content: counter(isudev-image-step-guide);
+	margin-inline-start: 0.35em;
 }
 
 .isudev-image-step-guide-step__content-inner > :first-child {
@@ -95,8 +93,19 @@
    was tied to a specific WordPress version and core's own implementation
    details. See guides/image-step-guide.md. */
 
-.isudev-image-step-guide.has-lightbox-images .isudev-image-step-guide-step__media img {
+.isudev-image-step-guide-step__enlarge {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: transparent;
 	cursor: zoom-in;
+
+	&:focus-visible {
+		outline: 3px solid currentcolor;
+		outline-offset: -6px;
+	}
 }
 
 .isudev-image-step-guide-lightbox-open {
@@ -106,12 +115,21 @@
 .isudev-image-step-guide-lightbox {
 	position: fixed;
 	inset: 0;
-	z-index: 100000;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	margin: 0;
+	border: 0;
+	padding: 2rem;
+	background: rgb(0 0 0 / 80%);
+}
+
+.isudev-image-step-guide-lightbox[open] {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 2rem;
-	background: rgb(0 0 0 / 80%);
 }
 
 .isudev-image-step-guide-lightbox__image {

@@ -11,22 +11,66 @@
 let isudevAgendaAccordionKeyboardNavigation = false;
 
 /**
- * Whether an element's id matches the current URL hash.
+ * Triggers of this accordion only, not of an accordion nested in one of its items.
  *
- * @param {HTMLElement} el
- * @return {boolean} Whether the element's id matches the current hash.
+ * @param {HTMLElement} accordion
+ * @return {HTMLElement[]} Triggers, in document order.
  */
-function matchesHash(el) {
-	const hash = window.location.hash;
-	return el.getAttribute('id') === hash.replace('#', '');
+function getTriggers(accordion) {
+	return Array.from(
+		accordion.querySelectorAll('.isudev-agenda-accordion__trigger')
+	).filter(
+		(trigger) => trigger.closest('.isudev-agenda-accordion') === accordion
+	);
+}
+
+/**
+ * Open every closed item the URL hash points at or into, outermost first.
+ *
+ * The hash may be a trigger's id, an item's HTML anchor, or anything inside
+ * an item's content.
+ */
+function openFromHash() {
+	let id = window.location.hash.slice(1);
+	try {
+		id = decodeURIComponent(id);
+	} catch {
+		// A malformed hash is matched as written.
+	}
+
+	const target = id ? document.getElementById(id) : null;
+	const triggers = [];
+	let item = target?.closest('.isudev-agenda-accordion-item');
+
+	while (item) {
+		const accordion = item.closest('.isudev-agenda-accordion');
+		const trigger =
+			accordion && getTriggers(accordion).find((el) => item.contains(el));
+		if (
+			trigger &&
+			!trigger.disabled &&
+			trigger.getAttribute('aria-expanded') !== 'true'
+		) {
+			triggers.unshift(trigger);
+		}
+		item = item.parentElement?.closest('.isudev-agenda-accordion-item');
+	}
+
+	if (triggers.length === 0) {
+		return;
+	}
+
+	triggers.forEach((trigger) => toggleTrigger(trigger, false));
+	target.scrollIntoView();
 }
 
 /**
  * Open or close a trigger's panel, honouring the accordion's behaviour flags.
  *
  * @param {HTMLElement} trigger
+ * @param {boolean}     updateUrl Whether to mirror the state in the URL hash.
  */
-function toggleTrigger(trigger) {
+function toggleTrigger(trigger, updateUrl = true) {
 	const accordion = trigger.closest('.isudev-agenda-accordion');
 	if (!accordion) {
 		return;
@@ -39,7 +83,9 @@ function toggleTrigger(trigger) {
 		allowMultiple || accordion.hasAttribute('data-allow-toggle');
 
 	const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
-	const active = accordion.querySelector('[aria-expanded="true"]');
+	const active = getTriggers(accordion).find(
+		(el) => el.getAttribute('aria-expanded') === 'true'
+	);
 
 	if (!allowMultiple && active && active !== trigger) {
 		active.setAttribute('aria-expanded', 'false');
@@ -56,7 +102,9 @@ function toggleTrigger(trigger) {
 	}
 
 	if (!isExpanded) {
-		history.replaceState({}, '', `#${trigger.getAttribute('id')}`);
+		if (updateUrl) {
+			history.replaceState({}, '', `#${trigger.getAttribute('id')}`);
+		}
 		trigger.setAttribute('aria-expanded', 'true');
 		const panel = document.getElementById(
 			trigger.getAttribute('aria-controls')
@@ -92,7 +140,11 @@ function toggleTrigger(trigger) {
 function onClick(event) {
 	const { target } = event;
 
-	if (!target.classList.contains('isudev-agenda-accordion__trigger')) {
+	// A nested accordion handles its own clicks; they bubble up to this one.
+	if (
+		!target.classList.contains('isudev-agenda-accordion__trigger') ||
+		target.closest('.isudev-agenda-accordion') !== event.currentTarget
+	) {
 		return;
 	}
 
@@ -118,15 +170,14 @@ function onKeyDown(event) {
 
 	const accordion = target.closest('.isudev-agenda-accordion');
 	if (
-		!accordion ||
+		accordion !== event.currentTarget ||
 		!target.classList.contains('isudev-agenda-accordion__trigger')
 	) {
 		return;
 	}
 
-	const triggers = Array.from(
-		accordion.querySelectorAll('.isudev-agenda-accordion__trigger')
-	);
+	// Disabled triggers (items without content) cannot take focus.
+	const triggers = getTriggers(accordion).filter((el) => !el.disabled);
 
 	if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
 		const index = triggers.indexOf(target);
@@ -155,38 +206,26 @@ function initAccordion(accordion) {
 	const allowToggle =
 		allowMultiple || accordion.hasAttribute('data-allow-toggle');
 
-	const triggers = Array.from(
-		accordion.querySelectorAll('.isudev-agenda-accordion__trigger')
-	);
-
-	const hashMatch = triggers.find(matchesHash);
-	if (hashMatch) {
-		toggleTrigger(hashMatch);
-	}
-
 	accordion.addEventListener('click', onClick);
 	accordion.addEventListener('keydown', onKeyDown);
 
-	accordion
-		.querySelectorAll('.isudev-agenda-accordion-item')
-		.forEach((item) => {
-			item.querySelectorAll('.isudev-agenda-accordion__trigger').forEach(
-				(trigger) => {
-					trigger.addEventListener('focus', () => {
-						if (isudevAgendaAccordionKeyboardNavigation) {
-							item.classList.add('is-focused');
-						}
-					});
+	getTriggers(accordion).forEach((trigger) => {
+		const item = trigger.closest('.isudev-agenda-accordion-item');
 
-					trigger.addEventListener('blur', () => {
-						item.classList.remove('is-focused');
-					});
-				}
-			);
+		trigger.addEventListener('focus', () => {
+			if (isudevAgendaAccordionKeyboardNavigation) {
+				item?.classList.add('is-focused');
+			}
 		});
+		trigger.addEventListener('blur', () => {
+			item?.classList.remove('is-focused');
+		});
+	});
 
 	if (!allowToggle) {
-		const expanded = accordion.querySelector('[aria-expanded="true"]');
+		const expanded = getTriggers(accordion).find(
+			(el) => el.getAttribute('aria-expanded') === 'true'
+		);
 		if (expanded) {
 			expanded.setAttribute('aria-disabled', 'true');
 		}
@@ -197,6 +236,9 @@ document.addEventListener('DOMContentLoaded', function () {
 	document
 		.querySelectorAll('.isudev-agenda-accordion')
 		.forEach(initAccordion);
+
+	openFromHash();
+	window.addEventListener('hashchange', openFromHash);
 
 	document.addEventListener('keydown', () => {
 		isudevAgendaAccordionKeyboardNavigation = true;

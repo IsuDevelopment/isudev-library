@@ -24,11 +24,11 @@
     },
     "openText": {
       "type": "string",
-      "default": "Open content"
+      "default": ""
     },
     "closeText": {
       "type": "string",
-      "default": "Close content"
+      "default": ""
     },
     "openByDefault": {
       "type": "boolean",
@@ -49,6 +49,10 @@
     "buttonStyle": {
       "type": "string",
       "default": ""
+    },
+    "anchor": {
+      "type": "string",
+      "description": "A comment attribute, not sourced from the saved id: save() outputs no wrapper (WordPress < 7.0 would lose it)."
     }
   },
   "editorScript": "file:./index.js",

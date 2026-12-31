@@ -1,28 +1,27 @@
 /**
  * View script for the image step guide block.
  *
- * Frontend behaviour only: when a guide has "enlarge on click" turned on,
- * clicking a step's image opens it enlarged in a simple overlay. Built with
- * no dependency on core/image's own lightbox implementation — see
- * guides/image-step-guide.md for why.
+ * When a guide has "enlarge on click" turned on, each step image gets a button
+ * over it that opens the full image in a modal <dialog>, which brings the focus
+ * trap, Escape and focus return with it. No dependency on core/image's own
+ * lightbox — see guides/image-step-guide.md for why.
  */
 
 /**
- * Open an image enlarged in a full-screen overlay.
+ * Open an image enlarged in a full-screen dialog.
  *
- * @param {string} src        Image URL.
- * @param {string} alt        Image alt text.
- * @param {string} closeLabel Accessible label for the close button.
+ * @param {HTMLImageElement} source     The step's image.
+ * @param {string}           closeLabel Accessible label for the close button.
+ * @param {string}           label      Accessible name of the dialog.
  */
-function openLightbox(src, alt, closeLabel) {
-	const overlay = document.createElement('div');
-	overlay.className = 'isudev-image-step-guide-lightbox';
-	overlay.setAttribute('role', 'dialog');
-	overlay.setAttribute('aria-modal', 'true');
+function openLightbox(source, closeLabel, label) {
+	const dialog = document.createElement('dialog');
+	dialog.className = 'isudev-image-step-guide-lightbox';
+	dialog.setAttribute('aria-label', source.alt || label);
 
 	const image = document.createElement('img');
-	image.src = src;
-	image.alt = alt;
+	image.src = source.dataset.fullSrc || source.currentSrc || source.src;
+	image.alt = source.alt;
 	image.className = 'isudev-image-step-guide-lightbox__image';
 
 	const closeButton = document.createElement('button');
@@ -31,52 +30,49 @@ function openLightbox(src, alt, closeLabel) {
 	closeButton.setAttribute('aria-label', closeLabel);
 	closeButton.textContent = '×';
 
-	const close = () => {
-		overlay.remove();
-		document.body.classList.remove('isudev-image-step-guide-lightbox-open');
-		document.removeEventListener('keydown', onKeydown);
-	};
-
-	const onKeydown = (event) => {
-		if (event.key === 'Escape') {
-			close();
-		}
-	};
-
-	overlay.addEventListener('click', (event) => {
-		if (event.target === overlay || event.target === closeButton) {
-			close();
+	dialog.addEventListener('click', (event) => {
+		if (event.target === dialog || event.target === closeButton) {
+			dialog.close();
 		}
 	});
+	dialog.addEventListener('close', () => {
+		dialog.remove();
+		document.body.classList.remove('isudev-image-step-guide-lightbox-open');
+	});
 
-	overlay.append(image, closeButton);
-	document.body.appendChild(overlay);
+	dialog.append(closeButton, image);
+	document.body.appendChild(dialog);
 	document.body.classList.add('isudev-image-step-guide-lightbox-open');
-	document.addEventListener('keydown', onKeydown);
-	closeButton.focus();
+	dialog.showModal();
 }
 
-document.addEventListener('click', function (event) {
-	const guide = event.target.closest(
-		'.isudev-image-step-guide.has-lightbox-images'
-	);
+document.addEventListener('DOMContentLoaded', function () {
+	document
+		.querySelectorAll('.isudev-image-step-guide.has-lightbox-images')
+		.forEach((guide) => {
+			const { lightboxCloseLabel, lightboxOpenLabel } = guide.dataset;
+			const openLabel = lightboxOpenLabel || 'Enlarge image';
 
-	if (!guide) {
-		return;
-	}
-
-	const image = event.target.closest(
-		'.isudev-image-step-guide-step__media img'
-	);
-
-	if (!image) {
-		return;
-	}
-
-	event.preventDefault();
-	openLightbox(
-		image.currentSrc || image.src,
-		image.alt,
-		guide.dataset.lightboxCloseLabel || 'Close'
-	);
+			guide
+				.querySelectorAll('.isudev-image-step-guide-step__media img')
+				.forEach((image) => {
+					const button = document.createElement('button');
+					button.type = 'button';
+					button.className = 'isudev-image-step-guide-step__enlarge';
+					button.setAttribute(
+						'aria-label',
+						image.alt ? `${openLabel}: ${image.alt}` : openLabel
+					);
+					button.addEventListener('click', () =>
+						openLightbox(
+							image,
+							lightboxCloseLabel || 'Close',
+							openLabel
+						)
+					);
+					image
+						.closest('.isudev-image-step-guide-step__media')
+						.append(button);
+				});
+		});
 });

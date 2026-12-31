@@ -29,6 +29,34 @@ const toggleFor = (page, blockName) =>
 		name: /Enabled|Disabled/,
 	});
 
+/**
+ * Click a block's toggle and wait for the save. Switching off a block that is
+ * in use asks first; the site under test may or may not use it.
+ *
+ * @param {import('@playwright/test').Page} page      Playwright page.
+ * @param {string}                          blockName Block name.
+ * @return {Promise<void>}
+ */
+async function clickToggle(page, blockName) {
+	const saved = page.waitForResponse(
+		(response) =>
+			response.url().includes('/isudev-library/v1/blocks/') &&
+			response.request().method() === 'POST'
+	);
+	saved.catch(() => {});
+	// The question depends on the usage list; clicking before it arrives skips it.
+	await cardFor(page, blockName)
+		.getByText(/Used in|Not used/)
+		.waitFor();
+	const toggle = toggleFor(page, blockName);
+	const confirm = page
+		.getByRole('dialog')
+		.getByRole('button', { name: 'Switch off' });
+	await toggle.click();
+	await Promise.race([saved, confirm.click().catch(() => {})]);
+	await saved;
+}
+
 const findBlock = (payload, slug) =>
 	payload.blocks.find((block) => block.slug === slug);
 
@@ -102,12 +130,7 @@ test.describe('IsuDev Library admin panel', () => {
 				return;
 			}
 
-			await toggle.click();
-			await page.waitForResponse(
-				(response) =>
-					response.url().includes('/isudev-library/v1/blocks/') &&
-					response.request().method() === 'POST'
-			);
+			await clickToggle(page, 'isudev/site-header');
 		} catch (error) {
 			// Panel gated, or the run is already failing. Leave the real error alone.
 		}
@@ -161,12 +184,7 @@ test.describe('IsuDev Library admin panel', () => {
 			// the flip happened immediately after the click, which races that
 			// network round trip; click() plus an explicit wait for the POST
 			// response does not.
-			await toggle.click();
-			await page.waitForResponse(
-				(response) =>
-					response.url().includes('/isudev-library/v1/blocks/') &&
-					response.request().method() === 'POST'
-			);
+			await clickToggle(page, 'isudev/site-header');
 			await expect(toggle).toBeChecked({ checked: enabled });
 		};
 
@@ -201,11 +219,11 @@ test.describe('IsuDev Library admin panel', () => {
 		expect(errors).toEqual([]);
 	});
 
-	test('shows both tabs and diagnostics', async ({ page }) => {
+	test('shows the tabs and diagnostics', async ({ page }) => {
 		await page.goto(PANEL);
 
 		await expect(page.getByRole('tab', { name: 'Blocks' })).toBeVisible();
-		await page.getByRole('tab', { name: 'Settings' }).click();
+		await page.getByRole('tab', { name: 'Diagnostics' }).click();
 
 		// Assert the reported numbers, not merely that the labels render: a
 		// label being visible says nothing about the value beside it.
@@ -236,12 +254,7 @@ test.describe('IsuDev Library admin panel', () => {
 		// The panel POSTs and re-renders from the server response rather than
 		// updating optimistically, so wait for that round trip (not just the
 		// click) before reloading — otherwise the reload can race the write.
-		await toggle.click();
-		await page.waitForResponse(
-			(response) =>
-				response.url().includes('/isudev-library/v1/blocks/') &&
-				response.request().method() === 'POST'
-		);
+		await clickToggle(page, 'isudev/site-header');
 		await page.reload();
 		await expect(toggleFor(page, 'isudev/site-header')).not.toBeChecked();
 
@@ -257,12 +270,7 @@ test.describe('IsuDev Library admin panel', () => {
 		expect(findBlock(payload, 'read-more').enabled).toBe(true);
 		const registeredWhileOff = payload.diagnostics.registered;
 
-		await toggleFor(page, 'isudev/site-header').click();
-		await page.waitForResponse(
-			(response) =>
-				response.url().includes('/isudev-library/v1/blocks/') &&
-				response.request().method() === 'POST'
-		);
+		await clickToggle(page, 'isudev/site-header');
 		await page.reload();
 
 		payload = await page.evaluate(() =>
@@ -272,6 +280,11 @@ test.describe('IsuDev Library admin panel', () => {
 		// Re-enabling puts exactly one block back into the registry.
 		expect(payload.diagnostics.registered).toBe(registeredWhileOff + 1);
 	});
+});
+
+test('REST usage endpoint refuses anonymous requests', async ({ request }) => {
+	const response = await request.get('/wp-json/isudev-library/v1/usage');
+	expect(response.status()).toBe(401);
 });
 
 test('REST blocks endpoint refuses anonymous requests', async ({ request }) => {

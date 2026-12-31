@@ -29,6 +29,9 @@
 		"minCardHeight": { "type": "number", "default": 150 },
 		"hasChosenVariation": { "type": "boolean", "default": false }
 	},
+	"providesContext": {
+		"isudev/bentoColumns": "columns"
+	},
 	"allowedBlocks": ["isudev/bento-card"],
 	"editorScript": "file:./index.js",
 	"style": "file:./style-index.css",

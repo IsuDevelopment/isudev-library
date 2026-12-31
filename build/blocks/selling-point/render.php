@@ -85,34 +85,22 @@ if ( '' !== \trim( $point_title ) ) {
 $description = isset( $attributes['description'] ) && \is_string( $attributes['description'] ) ? $attributes['description'] : '';
 
 if ( '' !== \trim( $description ) ) {
-	$inner .= \sprintf( '<p class="isudev-selling-point__description">%s</p>', \wp_kses_post( $description ) );
+	$description_html = \wp_kses_post( $description );
+
+	// The whole point is an <a>, and browsers split an <a> nested in another one apart.
+	if ( $has_link ) {
+		$description_html = (string) \preg_replace( '#</?a\b[^>]*>#i', '', $description_html );
+	}
+
+	$inner .= \sprintf( '<p class="isudev-selling-point__description">%s</p>', $description_html );
 }
 
 $link_text      = isset( $attributes['linkText'] ) && \is_string( $attributes['linkText'] ) ? $attributes['linkText'] : '';
 $show_link_text = ! empty( $attributes['showLinkText'] );
 
 if ( $show_link_text && '' !== \trim( $link_text ) ) {
-	$link_text_html = \wp_kses( $link_text, array() );
-
-	/*
-	 * Only wrapped in its own <a> when the item as a whole is not already a
-	 * link — an <a> nested inside another <a> is invalid and unreachable by
-	 * keyboard for the inner one.
-	 */
-	if ( ! $has_link ) {
-		$inner .= \sprintf( '<div class="isudev-selling-point__link">%s</div>', $link_text_html );
-	} else {
-		$rel         = link_rel( $opens_in_new_tab, $is_nofollow );
-		$target_attr = $opens_in_new_tab ? ' target="_blank"' : '';
-		$rel_attr    = '' !== $rel ? \sprintf( ' rel="%s"', \esc_attr( $rel ) ) : '';
-		$inner      .= \sprintf(
-			'<div class="isudev-selling-point__link"><a href="%1$s"%2$s%3$s>%4$s</a></div>',
-			\esc_url( $link_url ),
-			$target_attr,
-			$rel_attr,
-			$link_text_html
-		);
-	}
+	// Plain text in both cases: with a link, the whole point is already the <a>.
+	$inner .= \sprintf( '<div class="isudev-selling-point__link">%s</div>', \wp_kses( $link_text, array() ) );
 }
 
 if ( $has_link ) {

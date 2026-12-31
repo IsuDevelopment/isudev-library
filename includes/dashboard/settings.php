@@ -315,10 +315,25 @@ function rest_get(): \WP_REST_Response {
  * Save the settings from the panel.
  *
  * @param \WP_REST_Request $request Request.
- * @return \WP_REST_Response
+ * @return \WP_REST_Response|\WP_Error
  */
-function rest_save( \WP_REST_Request $request ): \WP_REST_Response {
-	$params = $request->get_json_params();
+function rest_save( \WP_REST_Request $request ) {
+	$params   = $request->get_json_params();
+	$settings = \is_array( $params ) ? ( $params['settings'] ?? array() ) : array();
+	$email    = \is_array( $settings ) ? ( $settings['support']['clientEmail'] ?? '' ) : '';
 
-	return new \WP_REST_Response( array( 'settings' => save( \is_array( $params ) ? ( $params['settings'] ?? array() ) : array() ) ), 200 );
+	// normalize() would drop it silently, and the panel would still say "saved".
+	if ( \is_string( $email ) && '' !== \trim( $email ) && ! \is_email( \trim( $email ) ) ) {
+		return new \WP_Error(
+			'isudev_library_invalid_setting',
+			\sprintf(
+				/* translators: %s: setting label. */
+				\__( '%s is not a valid email address.', 'isudev-library' ),
+				\__( 'Client email', 'isudev-library' )
+			),
+			array( 'status' => 400 )
+		);
+	}
+
+	return new \WP_REST_Response( array( 'settings' => save( $settings ) ), 200 );
 }

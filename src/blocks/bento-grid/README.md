@@ -11,7 +11,8 @@ property contract.
 ## Inserting it
 
 Block inserter → **Design** → *Bento Grid*. Choose one of five built-in
-layouts to start — the grid has no cards until one is picked.
+layouts to start — the grid has no cards until one is picked. A grid
+that already has cards never asks.
 
 ## Settings
 
@@ -27,7 +28,11 @@ layouts to start — the grid has no cards until one is picked.
 
 Dragging a card's edge (see [Bento Card](../bento-card/README.md)) past the
 grid's current column count for that breakpoint automatically increases the
-grid's own column count to fit it.
+grid's own column count to fit it, up to 6.
+
+The other way round, a card wider than the grid at a breakpoint is capped at the
+grid's column count, so it never overflows on a tablet or phone (`card_style()`,
+checked in `tools/checks/130-bento-grid.php`).
 
 ## Saved markup
 

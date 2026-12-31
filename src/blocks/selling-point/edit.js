@@ -139,9 +139,18 @@ export default function Edit({ attributes, setAttributes, context }) {
 				<ToolbarDropdownMenu
 					label={__('Width', 'isudev-library')}
 					text={selectedSizeLabel}
-					controls={SIZE_OPTIONS.map((option) => ({
+					controls={[
+						{
+							value: '',
+							label: __('Default', 'isudev-library'),
+						},
+						...SIZE_OPTIONS,
+					].map((option) => ({
 						title: option.label,
-						icon: itemWidth === option.value ? check : stretchWide,
+						icon:
+							(itemWidth || '') === option.value
+								? check
+								: stretchWide,
 						onClick: () =>
 							setAttributes({ itemWidth: option.value }),
 					}))}
@@ -167,13 +176,15 @@ export default function Edit({ attributes, setAttributes, context }) {
 				</BlockControls>
 			)}
 
-			<BlockLinkControl
-				value={link}
-				onChange={(next) => setAttributes({ link: next })}
-				showUnlinkButton
-				addLabel={__('Add link', 'isudev-library')}
-				editLabel={__('Edit link', 'isudev-library')}
-			/>
+			{(hasLink || link?.url) && (
+				<BlockLinkControl
+					value={link}
+					onChange={(next) => setAttributes({ link: next })}
+					showUnlinkButton
+					addLabel={__('Add link', 'isudev-library')}
+					editLabel={__('Edit link', 'isudev-library')}
+				/>
+			)}
 
 			{(hasIcon || hasBadge || hasLink) && (
 				<InspectorControls>

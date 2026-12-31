@@ -2,9 +2,9 @@
  * WordPress dependencies
  */
 import {
-	BlockAlignmentToolbar,
 	BlockControls,
 	InspectorControls,
+	JustifyContentControl,
 	RichText,
 	useBlockProps,
 	useInnerBlocksProps,
@@ -123,7 +123,13 @@ export default function Edit({ attributes, setAttributes }) {
 								label={__('Show prefix text', 'isudev-library')}
 								checked={showPrefix}
 								onChange={(value) =>
-									setAttributes({ showPrefix: value })
+									setAttributes({
+										showPrefix: value,
+										// An empty prefix renders nothing on the page.
+										prefixText:
+											prefixText ||
+											__('Share:', 'isudev-library'),
+									})
 								}
 							/>
 						)}
@@ -165,13 +171,17 @@ export default function Edit({ attributes, setAttributes }) {
 			)}
 
 			{allowAlignControl && (
-				<BlockControls>
-					<BlockAlignmentToolbar
-						value={contentAlignment}
-						onChange={(align) =>
-							setAttributes({ contentAlignment: align })
+				<BlockControls group="block">
+					<JustifyContentControl
+						value={
+							contentAlignment === 'none'
+								? 'center'
+								: contentAlignment
 						}
-						controls={['left', 'center', 'right']}
+						onChange={(align) =>
+							setAttributes({ contentAlignment: align || 'none' })
+						}
+						allowedControls={['left', 'center', 'right']}
 					/>
 				</BlockControls>
 			)}

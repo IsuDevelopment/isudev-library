@@ -12,7 +12,7 @@ covers which of the settings below a theme can turn off entirely.
 
 | Setting | Where | Default | What it does |
 | --- | --- | --- | --- |
-| **Width** | Block toolbar | Default (the grid's own span) | Overrides this point's share of the row: 20% / 25% / 33.33% / 50% / 75% / 100%, column gaps included in the maths. |
+| **Width** | Block toolbar | *Default* (the grid's own span) | Overrides this point's share of the row: 20% / 25% / 33.33% / 50% / 75% / 100%, column gaps included in the maths. |
 | The link | Block toolbar (link icon) | none | Makes the whole point a link. Unlink to remove it. |
 | The icon | Canvas, when shown | none | Pick one from the shared icon registry. |
 | **Show icon** | Toolbar or Sidebar → *Settings* | on | Hides the icon without clearing which one is picked. |
@@ -20,8 +20,8 @@ covers which of the settings below a theme can turn off entirely.
 | **Show badge** | Sidebar → *Settings* | on | Hides the badge without clearing its text. |
 | The image | Click the image area, when shown | none | Opens the media library. |
 | The title | Typed directly in the canvas | empty | Required for anything else on the point to matter — an empty point still renders (there is no equivalent of Read More's "nothing to point at" rule here). |
-| The description | Typed directly in the canvas | empty | Supporting text below the title. |
-| The link text | Typed directly in the canvas | empty | Shown separately from the point's own link — wrapped in its own `<a>` only when the point overall is not already a link, to avoid nesting an anchor inside an anchor. |
+| The description | Typed directly in the canvas | empty | Supporting text below the title. Links in it are kept only when the point itself is not a link: an anchor inside an anchor is invalid HTML and browsers break the card apart. |
+| The link text | Typed directly in the canvas | empty | Plain text at the end of the point. The whole point is the link, so it has no `<a>` of its own. |
 | **Show link text** | Sidebar → *Settings* | off | Reveals the link text field. |
 | **Background / Text colour** | Sidebar → *Styles* → *Color* | none (inherits) | Core colour support on this point only. Lands on `.isudev-selling-point` as `has-background` / `has-<slug>-background-color`, `has-text-color` / `has-<slug>-color` or inline styles. The library sets no background of its own, so a chosen one is never overridden; with a background the point's border turns transparent. |
 

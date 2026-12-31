@@ -28,9 +28,15 @@ if ( isset( $options['customExcerpt'] ) && \is_string( $options['customExcerpt']
 	$excerpt = $options['customExcerpt'];
 } else {
 	$card_post = \get_post( $card_post_id );
-	$excerpt   = $card_post instanceof \WP_Post && '' !== \trim( $card_post->post_excerpt )
+
+	// Same rule as core's get_the_excerpt(): a locked post gives nothing away.
+	if ( ! $card_post instanceof \WP_Post || \post_password_required( $card_post ) ) {
+		return;
+	}
+
+	$excerpt = '' !== \trim( $card_post->post_excerpt )
 		? $card_post->post_excerpt
-		: \wp_trim_words( \excerpt_remove_blocks( \strip_shortcodes( (string) ( $card_post->post_content ?? '' ) ) ), $words );
+		: \wp_trim_words( \excerpt_remove_blocks( \strip_shortcodes( $card_post->post_content ) ), $words );
 }
 
 /**
