@@ -18,7 +18,7 @@ covers the full `isudev.json` schema for card content defaults.
 
 Hover a card to reveal handles on its right and bottom edges. Dragging the
 right edge changes its column span (growing the grid itself if the new span
-exceeds the grid's current column count); dragging the bottom edge changes
+exceeds the grid's current column count, up to 6); dragging the bottom edge changes
 its row span.
 
 ## Saved markup

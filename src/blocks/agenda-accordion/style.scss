@@ -89,6 +89,13 @@
 	}
 }
 
+/* An excerpt below the trigger lines up with it. Zero specificity, because
+   themes may already pad it. */
+:where(.isudev-agenda-accordion-item > .isudev-agenda-accordion__excerpt) {
+	padding-inline: var(--isudev-agenda-accordion-item-padding);
+	padding-bottom: var(--isudev-agenda-accordion-item-padding);
+}
+
 .isudev-agenda-accordion-item .isudev-agenda-accordion-item__inner-container > :first-child {
 	margin-top: 0;
 }

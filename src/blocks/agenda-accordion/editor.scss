@@ -26,6 +26,10 @@
 	margin: 0 !important;
 }
 
+p.isudev-agenda-accordion__editor-richtext {
+	padding: 0 var(--isudev-agenda-accordion-item-padding) var(--isudev-agenda-accordion-item-padding);
+}
+
 .editor-styles-wrapper .isudev-agenda-accordion-panel [data-block]:first-child {
 	margin-top: 0;
 }

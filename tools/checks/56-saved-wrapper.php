@@ -76,3 +76,23 @@ Checks::is(
 	saved_wrapper_id( '<div id="child" class="wp-block-isudev-selling-point">A</div>', $sw_class ),
 	''
 );
+
+/*
+ * The live-class argument: a rendered nested toggle has the block class too,
+ * and must not be taken for the saved wrapper.
+ */
+Checks::is(
+	'unwrap_saved_wrapper: a rendered nested block is kept',
+	unwrap_saved_wrapper( '<div class="isudev-toggle--placement-top wp-block-isudev-toggle-blocks" id="a"><p>X</p></div>', 'wp-block-isudev-toggle-blocks', 'isudev-toggle--placement-' ),
+	'<div class="isudev-toggle--placement-top wp-block-isudev-toggle-blocks" id="a"><p>X</p></div>'
+);
+Checks::is(
+	'unwrap_saved_wrapper: the saved wrapper around a rendered nested block is stripped',
+	unwrap_saved_wrapper( '<div class="wp-block-isudev-toggle-blocks"><div class="isudev-toggle--placement-top wp-block-isudev-toggle-blocks">X</div></div>', 'wp-block-isudev-toggle-blocks', 'isudev-toggle--placement-' ),
+	'<div class="isudev-toggle--placement-top wp-block-isudev-toggle-blocks">X</div>'
+);
+Checks::is(
+	'saved_wrapper_id: the id of a rendered nested block is not the saved one',
+	saved_wrapper_id( '<div class="isudev-toggle--placement-top wp-block-isudev-toggle-blocks" id="a">X</div>', 'wp-block-isudev-toggle-blocks', 'isudev-toggle--placement-' ),
+	''
+);

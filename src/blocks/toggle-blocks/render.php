@@ -15,8 +15,18 @@ namespace IsuDevLibrary\Blocks\ToggleBlocks;
 
 use function IsuDevLibrary\Config\get_block_config;
 use function IsuDevLibrary\Utils\get_icon;
+use function IsuDevLibrary\Utils\saved_wrapper_id;
+use function IsuDevLibrary\Utils\unwrap_saved_wrapper;
 
 defined( 'ABSPATH' ) || exit;
+
+// Core renders a dynamic block's anchor only from WordPress 7.0, and posts saved
+// before then keep it only in the legacy wrapper's id.
+$anchor = isset( $attributes['anchor'] ) && \is_string( $attributes['anchor'] ) && '' !== $attributes['anchor']
+	? $attributes['anchor']
+	: saved_wrapper_id( $content, 'wp-block-isudev-toggle-blocks', 'isudev-toggle--placement-' );
+
+$content = unwrap_saved_wrapper( $content, 'wp-block-isudev-toggle-blocks', 'isudev-toggle--placement-' );
 
 $block_name = 'isudev/toggle-blocks';
 
@@ -61,6 +71,7 @@ $content_id = $unique_id . '-content';
 $wrapper_attributes = \get_block_wrapper_attributes(
 	array(
 		'class' => \implode( ' ', \array_map( '\sanitize_html_class', wrapper_classes( $placement ) ) ),
+		'id'    => $anchor,
 		'style' => '--isudev-toggle-speed: ' . $toggle_speed . 'ms;',
 	)
 );

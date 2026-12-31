@@ -18,13 +18,25 @@ block with the site logo and nothing in the actions slot.
 
 | Setting | Where | Default | What it does |
 | --- | --- | --- | --- |
-| **Navigation source** | Sidebar → *Menu* | none | Which WordPress menu the navigation renders. The list is loaded from the site, so create the menu first (Appearance → Menus) and it will appear here. |
-| **Nav ARIA label** | Sidebar → *Menu* | `Main` | Names the navigation for screen-reader users. Change it only if the page has more than one navigation — then each needs a distinct name, e.g. "Main" and "Footer". |
-| **Logo source** | Sidebar → *Logo* | Site logo / title | `Site logo / title` uses whatever the site identity is set to, `Custom image URL` takes a URL, `None` renders no logo. |
-| **Logo image URL** | Sidebar → *Logo* | empty | Only shown with *Custom image URL* selected. |
+| **Navigation source** | Sidebar → *Menu* | none | Which menu the navigation renders: a classic menu (Appearance → Menus) or a block theme's navigation menu (Appearance → Editor → Navigation; prefixed "Navigation:" in the list). |
+| **Nav ARIA label** | Sidebar → *Menu* | empty = "Main", in the site's language | Names the navigation for screen-reader users. Change it only if the page has more than one navigation — then each needs a distinct name, e.g. "Main" and "Footer". |
+| **Logo source** | Sidebar → *Logo* | Site logo / title | `Site logo / title` uses whatever the site identity is set to, `Custom image` opens the media library, `None` renders no logo. |
+| **Logo image** | Sidebar → *Logo* | empty | Only shown with *Custom image* selected. |
 | **Sticky header** | Sidebar → *Behavior* | on | Keeps the header at the top of the viewport as the page scrolls. |
 | **White-header body class** | Sidebar → *Behavior* | `is-white-header` | When `<body>` carries this class, the header is transparent until the page is scrolled. Used for pages with a full-bleed hero. The class itself is added by the theme or a template, not by this block. |
 | Actions slot | Canvas, at the end of the bar | empty | Drop your own blocks here. Allowed: Buttons, Button, Search, Navigation, Paragraph, Social Icons. |
+
+The canvas shows the real logo and the top level of a classic menu (a navigation
+menu shows only its name). Submenus and the
+mobile drawer work on the page only.
+
+## Menu sources
+
+`menuRef` is `location:<slug>`, `id:<term id>` for a classic menu, or
+`nav:<post id>` for a `wp_navigation` post. The last is read by
+`build_navigation_menu()`: links, submenus, a home link and a page list become
+menu items for the same walker; search, social icons and spacers are left out
+(use the actions slot). Checked in `tools/checks/340-site-header-menu.php`.
 
 ## Theme-controlled settings
 
@@ -41,6 +53,9 @@ selectors.
 This block's markup is covered by an automated accessibility test suite, so keep
 these in mind when styling or extending it:
 
+- The link to the current page has `aria-current="page"`.
+- Submenus open on hover and with the button; Escape closes either. One taller
+  than the screen scrolls inside itself (`--isudev-nav-panel-height`).
 - Submenus are disclosure buttons, not links — a control that opens something is
   a button.
 - The mobile drawer traps focus while open and returns it on close.
@@ -54,7 +69,7 @@ If you override the markup through the block's PHP filters, run the suite:
 ## Troubleshooting
 
 **The navigation is empty.** No menu is selected, or the selected menu has no
-items. Create a menu in Appearance → Menus, then pick it under *Menu*.
+items. Create a menu, then pick it under *Menu*. A draft navigation menu does not render.
 
 **The header is transparent when it should not be.** Something is putting the
 white-header body class on `<body>` — check the theme's template or the class

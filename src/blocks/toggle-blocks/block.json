@@ -19,13 +19,17 @@
 			"default": "",
 			"description": "Variation identifier injected by IsuDevLibrary\\Variations. Must be declared here or isActive matching never resolves."
 		},
-		"openText": { "type": "string", "default": "Open content" },
-		"closeText": { "type": "string", "default": "Close content" },
+		"openText": { "type": "string", "default": "" },
+		"closeText": { "type": "string", "default": "" },
 		"openByDefault": { "type": "boolean", "default": false },
 		"scrollToContent": { "type": "boolean", "default": false },
 		"toggleSpeed": { "type": "number", "default": 150 },
 		"togglePlacement": { "type": "string", "default": "bottom" },
-		"buttonStyle": { "type": "string", "default": "" }
+		"buttonStyle": { "type": "string", "default": "" },
+		"anchor": {
+			"type": "string",
+			"description": "A comment attribute, not sourced from the saved id: save() outputs no wrapper (WordPress < 7.0 would lose it)."
+		}
 	},
 	"editorScript": "file:./index.js",
 	"style": ["wp-block-button", "file:./style-index.css"],

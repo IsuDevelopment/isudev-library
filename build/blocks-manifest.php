@@ -163,6 +163,9 @@ return array(
 				)
 			)
 		),
+		'usesContext' => array(
+			'isudev/bentoColumns'
+		),
 		'editorScript' => 'file:./index.js',
 		'style' => 'file:./style-index.css',
 		'editorStyle' => 'file:./index.css',
@@ -219,6 +222,9 @@ return array(
 				'type' => 'boolean',
 				'default' => false
 			)
+		),
+		'providesContext' => array(
+			'isudev/bentoColumns' => 'columns'
 		),
 		'allowedBlocks' => array(
 			'isudev/bento-card'
@@ -1307,7 +1313,7 @@ return array(
 			),
 			'ariaLabel' => array(
 				'type' => 'string',
-				'default' => 'Main'
+				'default' => ''
 			)
 		),
 		'editorScript' => 'file:./index.js',
@@ -1491,11 +1497,11 @@ return array(
 			),
 			'openText' => array(
 				'type' => 'string',
-				'default' => 'Open content'
+				'default' => ''
 			),
 			'closeText' => array(
 				'type' => 'string',
-				'default' => 'Close content'
+				'default' => ''
 			),
 			'openByDefault' => array(
 				'type' => 'boolean',
@@ -1516,6 +1522,10 @@ return array(
 			'buttonStyle' => array(
 				'type' => 'string',
 				'default' => ''
+			),
+			'anchor' => array(
+				'type' => 'string',
+				'description' => 'A comment attribute, not sourced from the saved id: save() outputs no wrapper (WordPress < 7.0 would lose it).'
 			)
 		),
 		'editorScript' => 'file:./index.js',

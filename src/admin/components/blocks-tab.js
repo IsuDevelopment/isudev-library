@@ -2,7 +2,7 @@
  * WordPress dependencies
  */
 import { Button, Spinner } from '@wordpress/components';
-import { useMemo } from '@wordpress/element';
+import { useEffect, useMemo, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 
@@ -10,6 +10,9 @@ import apiFetch from '@wordpress/api-fetch';
  * Internal dependencies
  */
 import BlockCard from './block-card';
+import DisableModal from './disable-modal';
+import SearchField, { matchesSearch } from './search-field';
+import Usage, { placesOf } from './usage';
 
 /**
  * Group top-level blocks with the inner blocks that require them.
@@ -42,6 +45,18 @@ export default function BlocksTab({ blocks, mutate, onOptimistic }) {
 		[blocks]
 	);
 
+	const [search, setSearch] = useState('');
+	const [confirming, setConfirming] = useState(null);
+	// Loaded apart: it reads all content, and the toggles must not wait for it.
+	const [usage, setUsage] = useState(null);
+
+	useEffect(() => {
+		apiFetch({ path: '/isudev-library/v1/usage' })
+			.then((response) => setUsage(response.usage))
+			// The panel works without it; the cards just say nothing about use.
+			.catch(() => {});
+	}, []);
+
 	if (blocks === null) {
 		return <Spinner />;
 	}
@@ -52,21 +67,26 @@ export default function BlocksTab({ blocks, mutate, onOptimistic }) {
 		);
 	}
 
-	const toggle = (block, enabled) => {
-		if (
-			!enabled &&
-			block.dependents.length > 0 &&
-			// eslint-disable-next-line no-alert
-			!window.confirm(
-				__(
-					'This also disables the blocks that depend on it. Continue?',
-					'isudev-library'
-				)
-			)
-		) {
+	const nameOf = (slug) =>
+		blocks.find((block) => block.slug === slug)?.title ?? slug;
+
+	/**
+	 * Run a switch-off now, or ask first when something on the site uses the blocks.
+	 *
+	 * @param {string}   title     Question for the modal.
+	 * @param {string[]} names     Names of the blocks being switched off.
+	 * @param {Function} onConfirm Does it.
+	 */
+	const confirmIfUsed = (title, names, onConfirm) => {
+		const places = placesOf(usage, names);
+		if (places.length === 0) {
+			onConfirm();
 			return;
 		}
+		setConfirming({ title, places, onConfirm });
+	};
 
+	const save = (block, enabled) => {
 		onOptimistic(block.slug, enabled);
 		mutate(() =>
 			apiFetch({
@@ -74,6 +94,22 @@ export default function BlocksTab({ blocks, mutate, onOptimistic }) {
 				method: 'POST',
 				data: { enabled },
 			})
+		);
+	};
+
+	const toggle = (block, enabled) => {
+		if (enabled) {
+			save(block, true);
+			return;
+		}
+		confirmIfUsed(
+			sprintf(
+				/* translators: %s: block title. */
+				__('Switch off “%s”?', 'isudev-library'),
+				block.title
+			),
+			[block.name],
+			() => save(block, false)
 		);
 	};
 
@@ -110,6 +146,24 @@ export default function BlocksTab({ blocks, mutate, onOptimistic }) {
 		});
 	};
 
+	const disableAll = () =>
+		confirmIfUsed(
+			__('Switch off all blocks?', 'isudev-library'),
+			blocks.filter((block) => !block.locked).map((block) => block.name),
+			() => setAll(false)
+		);
+
+	const visibleGroups = groups.filter(({ block, children }) =>
+		matchesSearch(
+			search,
+			[block, ...children].flatMap(({ title, name, description }) => [
+				title,
+				name,
+				description,
+			])
+		)
+	);
+
 	const enabledCount = blocks.filter((block) => block.enabled).length;
 
 	return (
@@ -134,62 +188,69 @@ export default function BlocksTab({ blocks, mutate, onOptimistic }) {
 					<Button variant="secondary" onClick={() => setAll(true)}>
 						{__('Enable all', 'isudev-library')}
 					</Button>
-					<Button variant="secondary" onClick={() => setAll(false)}>
+					<Button variant="secondary" onClick={disableAll}>
 						{__('Disable all', 'isudev-library')}
 					</Button>
 				</div>
 			</div>
 
-			{groups.map(({ block, children }) => (
+			<SearchField
+				label={__('Search blocks', 'isudev-library')}
+				value={search}
+				onChange={setSearch}
+			/>
+
+			{visibleGroups.length === 0 && (
+				<p>{__('Nothing matches your search.', 'isudev-library')}</p>
+			)}
+
+			{visibleGroups.map(({ block, children }) => (
 				<div className="isudev-admin__group" key={block.slug}>
-					<BlockCard
-						block={block}
-						onToggle={toggle}
-						isParent={children.length > 0}
-					/>
+					<BlockCard block={block} nameOf={nameOf} onToggle={toggle}>
+						{usage && (
+							<Usage places={placesOf(usage, [block.name])} />
+						)}
+					</BlockCard>
 
 					{children.length > 0 && (
-						<div
+						<details
 							className={`isudev-admin__inner-blocks${
 								block.enabled ? '' : ' is-parent-disabled'
 							}`}
 						>
-							<div className="isudev-admin__group-header">
-								<span>
-									{__('Inner blocks', 'isudev-library')}
-								</span>
-								<span>
-									{block.enabled
-										? sprintf(
-												/* translators: 1: number of enabled inner blocks, 2: total number of inner blocks. */
-												__(
-													'%1$d of %2$d enabled',
-													'isudev-library'
-												),
-												children.filter(
-													(child) => child.enabled
-												).length,
-												children.length
-											)
-										: __(
-												'Unavailable while parent is disabled',
-												'isudev-library'
-											)}
-								</span>
-							</div>
+							<summary className="isudev-admin__group-header">
+								{sprintf(
+									/* translators: 1: number of enabled inner blocks, 2: total number of inner blocks. */
+									__(
+										'Inner blocks: %1$d of %2$d enabled',
+										'isudev-library'
+									),
+									children.filter((child) => child.enabled)
+										.length,
+									children.length
+								)}
+							</summary>
 
 							{children.map((child) => (
 								<BlockCard
 									key={child.slug}
 									block={child}
+									nameOf={nameOf}
 									onToggle={toggle}
 									compact
 								/>
 							))}
-						</div>
+						</details>
 					)}
 				</div>
 			))}
+
+			{confirming && (
+				<DisableModal
+					{...confirming}
+					onClose={() => setConfirming(null)}
+				/>
+			)}
 		</div>
 	);
 }

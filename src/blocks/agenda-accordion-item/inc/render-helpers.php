@@ -40,6 +40,18 @@ function item_classes( bool $has_content ): array {
 	return $classes;
 }
 
+/**
+ * Whether the item's rendered content shows anything: text, or an element that needs none. Pure.
+ *
+ * @param string $html Rendered inner blocks.
+ * @param string $text The same content without tags.
+ * @return bool
+ */
+function has_visible_content( string $html, string $text ): bool {
+	return '' !== \trim( $text )
+		|| 1 === \preg_match( '#<(?:img|picture|svg|video|audio|iframe|embed|object|canvas|input|button|select|textarea)\b#i', $html );
+}
+
 /*
  * WordPress adapters. Everything below may call WordPress functions.
  */

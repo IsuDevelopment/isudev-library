@@ -14,7 +14,7 @@ removes it, because two skip mechanisms in the same tab order are worse for a
 screen reader user than either one alone.
 
 Out of the box this extension provides exactly one link, pointing at
-`#wp--skip-link--target` — the anchor core itself renders in block themes — so
+the page's `<main>` (its own ID, or `#wp--skip-link--target`, the one core uses) — so
 enabling it is a like-for-like replacement until you add links of your own.
 
 ## Markup
@@ -32,6 +32,17 @@ enabling it is a like-for-like replacement until you add links of your own.
 The links are hidden with a clip, never with `display: none` — a link set to
 `display: none` is removed from the tab order entirely, which would make this
 extension do nothing at all. Keep that in mind before restyling it.
+
+## What it relies on
+
+- Core adds its link only while `the_block_template_skip_link` (`wp_footer`) and
+  `wp_enqueue_block_template_skip_link` (`wp_enqueue_scripts`) are both hooked;
+  they are removed on `template_redirect`. If two skip links show after a
+  WordPress update, look at `_block_template_add_skip_link()` in core.
+- With its link gone core no longer gives `<main>` an ID, so `mark_main()` does,
+  on `render_block`. The template has to contain a `<main>`.
+- **How to check:** press Tab once on the front end. One link shows, and Enter
+  puts `#…` of an existing `<main id>` in the address.
 
 ## Hooks
 

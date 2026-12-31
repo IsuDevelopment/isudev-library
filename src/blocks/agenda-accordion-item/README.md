@@ -20,7 +20,7 @@ covers the full `isudev.json` schema and the CSS class contract.
 | The item's own content | Canvas | a paragraph | Any block the theme allows (`allowedBlocks` in `isudev.json`). |
 
 An item with no inner content still renders, but its trigger is disabled —
-there is nothing to expand.
+there is nothing to expand. An image or a video alone counts as content.
 
 ## Related
 

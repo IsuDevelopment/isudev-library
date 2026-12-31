@@ -14,8 +14,11 @@ declare( strict_types = 1 );
 namespace IsuDevLibrary\Blocks\SocialShare;
 
 use function IsuDevLibrary\Config\get_block_config;
+use function IsuDevLibrary\Utils\unwrap_saved_wrapper;
 
 defined( 'ABSPATH' ) || exit;
+
+$content = unwrap_saved_wrapper( $content, 'wp-block-isudev-social-share' );
 
 /*
  * Every child rendered nothing, or there are none. That happens outside a post

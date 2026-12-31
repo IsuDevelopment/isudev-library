@@ -16,7 +16,7 @@ children; add or remove steps like any other inner block.
 
 | Setting | Where | Default | What it does |
 | --- | --- | --- | --- |
-| **Enlarge on click** | Block toolbar (fullscreen icon) or Sidebar → *Images* | off | Clicking a step's image opens it enlarged in an overlay. |
+| **Enlarge on click** | Block toolbar (fullscreen icon) or Sidebar → *Images* | off | Clicking a step's image opens the full-size file in an overlay. |
 | **Display style** | Sidebar → *Layout* | List | `List` stacks steps in one column; `Grid` lays them out two per row (one column on narrow screens). |
 
 ## Theme-controlled settings
@@ -35,17 +35,17 @@ Set under `library` → **`isudev/image-step-guide`** in `isudev.json`:
 
 ## Accessibility
 
-The lightbox overlay traps focus on its close button when it opens, closes on
-Escape or a click outside the image, and is marked `role="dialog"`
-`aria-modal="true"`.
+The lightbox is a native modal `<dialog>`: focus stays inside, Escape or a click
+outside the image closes it, and focus returns to where it was. Each image gets a
+real button ("Enlarge image"), so it also opens from the keyboard.
 
 ## Troubleshooting
 
 **Clicking an image does nothing.** "Enlarge on click" is off for this guide,
 or the theme has set `imageLightbox.disable` in `isudev.json`.
 
-**A step has no image.** An empty step shows a placeholder block instead of a
-broken image — pick one from the Step's own media control.
+**A step has no image.** Visitors see only its text, at full width (class
+`has-no-image`); the media control shows in the editor only.
 
 ## Saved markup
 

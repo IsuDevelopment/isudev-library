@@ -191,9 +191,9 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 					height: startHeight,
 				});
 
-				// No hard cap — exceeding the parent's columns expands the grid.
+				// Up to 6, the controls' maximum; exceeding the parent's columns expands the grid.
 				const spanDelta = Math.round(deltaX / cellWidth);
-				const newSpan = Math.max(1, startSpan + spanDelta);
+				const newSpan = Math.max(1, Math.min(6, startSpan + spanDelta));
 				if (newSpan !== currentSpan) {
 					currentSpan = newSpan;
 					setColSpan(newSpan);
@@ -371,27 +371,17 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 					/>
 				)}
 
-				{/* A drag handle, not a static separator — mouse-only interaction is
-				    acceptable here because RangeControl above offers the same
-				    resize as a keyboard-operable fallback. */}
-				{/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
+				{/* Mouse-only shortcuts, hidden from assistive technology: the
+				    RangeControls above do the same from the keyboard. */}
 				<div
 					className="isudev-bento-card__resize-handle isudev-bento-card__resize-handle--right"
 					onMouseDown={handleResizeRight}
-					role="separator"
-					aria-orientation="vertical"
-					aria-label={__('Resize card width', 'isudev-library')}
-					tabIndex={0}
+					aria-hidden="true"
 				/>
-
-				{/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
 				<div
 					className="isudev-bento-card__resize-handle isudev-bento-card__resize-handle--bottom"
 					onMouseDown={handleResizeBottom}
-					role="separator"
-					aria-orientation="horizontal"
-					aria-label={__('Resize card height', 'isudev-library')}
-					tabIndex={0}
+					aria-hidden="true"
 				/>
 			</div>
 		</>

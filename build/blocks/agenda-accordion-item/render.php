@@ -41,7 +41,7 @@ $level               = heading_tag( isset( $attributes['level'] ) ? (int) $attri
 $allow_tags_in_title = ! empty( $attributes['allowTagsInTitle'] );
 $default_open        = ! empty( $attributes['defaultOpen'] );
 
-$has_content = '' !== \trim( \wp_strip_all_tags( $content ) );
+$has_content = has_visible_content( $content, \wp_strip_all_tags( $content ) );
 
 $excerpt_inside_trigger = (bool) get_block_config( $parent_block_name, 'excerpt.insideTrigger', false, $namespace );
 
@@ -85,7 +85,7 @@ $trigger_html = \sprintf(
 	'<%1$s class="isudev-agenda-accordion__title"><button aria-controls="%2$s" aria-expanded="%3$s" class="isudev-agenda-accordion__trigger" id="%4$s" type="button"%5$s>%6$s%7$s%8$s</button></%1$s>',
 	\esc_html( $level ),
 	\esc_attr( $panel_id ),
-	$default_open ? 'true' : 'false',
+	$default_open && $has_content ? 'true' : 'false',
 	\esc_attr( $button_id ),
 	$has_content ? '' : ' disabled',
 	$item_title_inner_html,

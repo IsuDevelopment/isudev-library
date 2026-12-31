@@ -49,8 +49,9 @@ $namespace = isset( $block->context['isudev/socialShareNamespace'] ) && \is_stri
 	? $block->context['isudev/socialShareNamespace']
 	: '';
 
-$permalink  = (string) \get_permalink();
-$post_title = (string) \get_the_title();
+$permalink = (string) \get_permalink();
+// get_the_title() returns HTML; share texts are plain, so `&#8211;` must become a dash again.
+$post_title = \html_entity_decode( \wp_strip_all_tags( (string) \get_the_title() ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 
 /*
  * No permalink means no post context — an archive, a 404, a template part
@@ -118,6 +119,10 @@ if ( 'link' === $network ) {
 }
 
 $href_attribute = $is_action ? '' : \sprintf( ' href="%s"', \esc_url( $url ) );
+
+if ( ! $is_action && 'email' !== $network ) {
+	$href_attribute .= ' target="_blank" rel="noopener noreferrer"';
+}
 
 // The RichText value already carries HTML entities, so wp_kses() is used instead of esc_html(), which would double-escape it.
 $label_markup = \sprintf( '<span class="isudev-share__network-label">%s</span>', \wp_kses( $label_text, array() ) );

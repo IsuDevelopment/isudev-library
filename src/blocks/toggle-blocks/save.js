@@ -1,20 +1,14 @@
 /**
  * WordPress dependencies
  */
-import { InnerBlocks, useBlockProps } from '@wordpress/block-editor';
+import { InnerBlocks } from '@wordpress/block-editor';
 
 /**
- * The block renders in PHP. Only the inner blocks are saved to post_content;
- * render.php rebuilds the button and wrapper markup around them.
+ * The block renders in PHP; only the inner blocks are saved. Up to 1.21 a
+ * wrapper div was saved too, see savedWrapperDeprecation().
  *
  * @return {Element} Inner blocks placeholder.
  */
 export default function save() {
-	const blockProps = useBlockProps.save();
-
-	return (
-		<div {...blockProps}>
-			<InnerBlocks.Content />
-		</div>
-	);
+	return <InnerBlocks.Content />;
 }

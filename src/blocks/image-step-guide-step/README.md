@@ -12,7 +12,7 @@ covers the full `isudev.json` schema and the CSS class contract.
 
 | Setting | Where | Default | What it does |
 | --- | --- | --- | --- |
-| The image | Click the media area | none | Opens the media library. Renders a placeholder until one is chosen. |
+| The image | Click the media area | none | Opens the media library. Without one the text takes the full width on the page. |
 | **Label prefix** | Sidebar → *Label override* | empty | Overrides the guide's default label prefix (e.g. "Step") for this step only. Leave empty to use the guide default. |
 | **Hide this step's label** | Sidebar → *Label override* | off | Hides the label badge for this step only. |
 | The step's own content | Canvas | a heading and a paragraph | Any of the blocks the theme allows (`allowedStepBlocks` in `isudev.json`). |

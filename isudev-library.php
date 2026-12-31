@@ -3,7 +3,7 @@
  * Plugin Name:       IsuDev Library
  * Plugin URI:        https://isudev.pl
  * Description:       Reusable Gutenberg blocks and tools by IsuDev. Server-rendered, modular, toggleable from the admin.
- * Version:           1.21.0
+ * Version:           1.22.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            IsuDev
@@ -25,7 +25,7 @@ use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.21.0';
+const VERSION = '1.22.0';
 
 define( 'IsuDevLibrary\\PATH', plugin_dir_path( __FILE__ ) );
 define( 'IsuDevLibrary\\URL', plugin_dir_url( __FILE__ ) );
@@ -51,9 +51,17 @@ if ( $isudev_library_self_updates && class_exists( PucFactory::class ) && ( is_a
 
 	// The built zip is a release asset, not the GitHub source archive. Checked by method instead of
 	// class, because PUC exposes its API classes under a version-specific namespace.
+	// Assets are required, and only releases count: falling back to a tag's or the branch's source
+	// archive would install a copy without vendor/, which could never update itself again.
 	if ( method_exists( $isudev_library_vcs_api, 'enableReleaseAssets' ) ) {
-		$isudev_library_vcs_api->enableReleaseAssets();
+		$isudev_library_vcs_api->enableReleaseAssets( null, $isudev_library_vcs_api::REQUIRE_RELEASE_ASSETS );
 	}
+	$isudev_library_updater->addFilter(
+		'vcs_update_detection_strategies',
+		static function ( $strategies ) {
+			return array_intersect_key( (array) $strategies, array( 'latest_release' => true ) );
+		}
+	);
 }
 
 require_once PATH . 'includes/utils/array.php';
@@ -68,6 +76,7 @@ require_once PATH . 'includes/class-extensions.php';
 require_once PATH . 'includes/settings.php';
 require_once PATH . 'includes/admin.php';
 require_once PATH . 'includes/rest.php';
+require_once PATH . 'includes/usage.php';
 require_once PATH . 'includes/dashboard/settings.php';
 require_once PATH . 'includes/dashboard/content-overview.php';
 require_once PATH . 'includes/dashboard/support.php';
@@ -87,6 +96,7 @@ Extensions::boot();
 Settings\boot();
 Admin\boot();
 REST\boot();
+Usage\boot();
 Dashboard\boot();
 GoogleReviews\Rest\boot();
 PostCards\boot();

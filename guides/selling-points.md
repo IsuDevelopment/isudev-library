@@ -48,7 +48,7 @@ Every key is optional; the values above are the built-in defaults.
 | `features.allowedIcons` | `string[]` \| `null` | `null` (every registered icon) | point (editor only) | Restricts which icons the picker offers. |
 | `features.hasImage` | `boolean` | `false` | point | Whether a point can carry an image. |
 | `features.hasDescription` | `boolean` | `true` | point (editor only) | Whether the description field is shown in the editor. Existing description text still renders on the frontend even if later turned off — matching the source plugin's own behaviour. |
-| `features.hasLink` | `boolean` | `true` | point (editor only) | Whether the "show link text" toggle is offered. The link itself (via the block toolbar) is always available; this only gates the separate link-text field. |
+| `features.hasLink` | `boolean` | `true` | point (editor only) | Whether the point's link control and the "show link text" toggle are offered. A point that already has a link keeps the control, so the link can be removed. |
 | `features.hasBadge` | `boolean` | `true` | point (editor only) | Whether the badge toggle is offered. Existing badge text still renders even if later turned off, same caveat as the description. |
 | `iconSize` | `int` | `28` | point | Icon size in pixels, editor and frontend, when the wrapper doesn't already provide one through `isudev/sellingPointsIconSize` block context. |
 | `imageSize` | `string` | `medium_large` | point | WordPress image size used for the point's image. |

@@ -2,7 +2,7 @@
  * WordPress dependencies
  */
 import { Spinner } from '@wordpress/components';
-import { useMemo } from '@wordpress/element';
+import { useMemo, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 
@@ -10,6 +10,7 @@ import apiFetch from '@wordpress/api-fetch';
  * Internal dependencies
  */
 import ExtensionCard from './extension-card';
+import SearchField, { matchesSearch } from './search-field';
 
 /**
  * Group extensions under their category, in the order the server declared.
@@ -47,12 +48,19 @@ export default function ExtensionsTab({
 	mutate,
 	onOptimistic,
 }) {
+	const [search, setSearch] = useState('');
+
 	const groups = useMemo(
 		() =>
 			extensions === null
 				? []
-				: groupByCategory(extensions, categories ?? []),
-		[extensions, categories]
+				: groupByCategory(
+						extensions.filter(({ title, description, slug }) =>
+							matchesSearch(search, [title, description, slug])
+						),
+						categories ?? []
+					),
+		[extensions, categories, search]
 	);
 
 	if (extensions === null) {
@@ -106,6 +114,16 @@ export default function ExtensionsTab({
 					)}
 				</p>
 			</div>
+
+			<SearchField
+				label={__('Search extensions', 'isudev-library')}
+				value={search}
+				onChange={setSearch}
+			/>
+
+			{groups.length === 0 && (
+				<p>{__('Nothing matches your search.', 'isudev-library')}</p>
+			)}
 
 			{groups.map((group) => (
 				<div className="isudev-admin__group" key={group.slug}>

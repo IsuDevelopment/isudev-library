@@ -20,7 +20,8 @@ defined( 'ABSPATH' ) || exit;
  */
 function boot(): void {
 	\add_action( 'wp_body_open', __NAMESPACE__ . '\\render' );
-	\add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\dequeue_core_skip_link', 20 );
+	\add_action( 'template_redirect', __NAMESPACE__ . '\\remove_core_skip_link' );
+	\add_filter( 'render_block', __NAMESPACE__ . '\\mark_main' );
 	\add_action( 'wp_head', __NAMESPACE__ . '\\print_styles' );
 }
 
@@ -31,9 +32,13 @@ function boot(): void {
  * would put two skip mechanisms in the same tab order, which is worse for a
  * screen reader user than either one alone.
  *
+ * Runs before the template renders: core puts the link into the template HTML
+ * (WordPress 7.0+) or prints a script that does (earlier), and skips both when
+ * its two actions are gone.
+ *
  * @return void
  */
-function dequeue_core_skip_link(): void {
+function remove_core_skip_link(): void {
 	/**
 	 * Filters whether to remove the core block theme skip link.
 	 *
@@ -43,7 +48,59 @@ function dequeue_core_skip_link(): void {
 		return;
 	}
 
-	\wp_dequeue_script( 'wp-block-template-skip-link' );
+	\remove_action( 'wp_enqueue_scripts', 'wp_enqueue_block_template_skip_link' );
+	\remove_action( 'wp_footer', 'the_block_template_skip_link' );
+}
+
+/**
+ * ID of the page's `<main>`; core's name for it until a block with one renders.
+ *
+ * @param string $id New ID, or '' to only read.
+ * @return string
+ */
+function main_id( string $id = '' ): string {
+	static $main_id = 'wp--skip-link--target';
+
+	if ( '' !== $id ) {
+		$main_id = $id;
+	}
+
+	return $main_id;
+}
+
+/**
+ * Make sure a block theme's `<main>` has an ID and remember it.
+ *
+ * Core only does this together with the link removed above. The template
+ * renders before wp_body_open, so links() already knows the ID.
+ *
+ * @param string $content Rendered block.
+ * @return string
+ */
+function mark_main( $content ) {
+	static $marked = false;
+
+	if ( $marked || ! \is_string( $content ) || false === \stripos( $content, '<main' ) || \is_admin() || ! \wp_is_block_theme() ) {
+		return $content;
+	}
+
+	$processor = new \WP_HTML_Tag_Processor( $content );
+
+	if ( ! $processor->next_tag( 'MAIN' ) ) {
+		return $content;
+	}
+
+	$marked = true;
+	$id     = $processor->get_attribute( 'id' );
+
+	if ( \is_string( $id ) && '' !== $id ) {
+		main_id( $id );
+		return $content;
+	}
+
+	$processor->set_attribute( 'id', main_id() );
+
+	return $processor->get_updated_html();
 }
 
 /**
@@ -58,7 +115,7 @@ function dequeue_core_skip_link(): void {
 function links(): array {
 	$links = array(
 		array(
-			'href'  => '#wp--skip-link--target',
+			'href'  => '#' . main_id(),
 			'label' => \__( 'Skip to main content', 'isudev-library' ),
 		),
 	);

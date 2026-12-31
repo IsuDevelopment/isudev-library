@@ -215,6 +215,11 @@ add `isudev_library/post_card/…` and `isudev_library/post_cards/…`
 ([`guides/post-cards.md`](guides/post-cards.md) → *Hooks*). The full list, with
 the doc for each, is the generated catalog in [`agents/README.md`](agents/README.md).
 
+The panel (**IsuDev Library** in the admin menu) shows for every block how many
+places use it, and asks before switching off one that is in use. The numbers
+come from `GET /wp-json/isudev-library/v1/usage` (posts, templates and template
+parts, block widgets; saved content only, not blocks printed by theme PHP).
+
 Code-only mode — no panel, configuration lives entirely in `isudev.json`:
 
 ```php
@@ -248,6 +253,10 @@ git tag v1.12.0 && git push origin v1.12.0
 The workflow refuses to publish a release whose tag disagrees with the plugin
 header, that has no `CHANGELOG.md` section, or whose zip is missing runtime code
 or carrying development files.
+
+An update is offered only from a published release with that zip attached
+(`REQUIRE_RELEASE_ASSETS`). GitHub's own source archive is never installed: it
+has no `vendor/`, so it would switch self-updates off for good.
 
 Self-updates are active only for installs that carry a bundled `vendor/` — that
 is how the plugin tells a release-zip install from a Composer-managed one, where

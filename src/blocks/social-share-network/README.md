@@ -21,12 +21,12 @@ network → icon map.
 
 | Network | Renders as | Behaviour when clicked |
 | --- | --- | --- |
-| Facebook, X, LinkedIn | link | Opens a centred share popup. |
+| Facebook, X, LinkedIn | link | Opens a centred share popup; a new tab when the browser blocks popups or JavaScript is off. |
 | WhatsApp, Bluesky, Threads, Mastodon, Substack | link | Opens the service's share page in a new tab. |
 | Email | link | Opens the visitor's mail client with a prefilled subject and body. |
 | Copy Link | button | Copies the URL and shows a short confirmation next to the button. |
 | Print | button | Opens the browser's print dialog. |
-| System Share | button | Opens the device's native share sheet (Web Share API). On a browser without it, silently copies the URL instead. Best used on its own — it replaces the platform-specific buttons rather than sitting next to them. |
+| System Share | button | Opens the device's native share sheet (Web Share API). On a browser without it, copies the URL and says so instead. Best used on its own — it replaces the platform-specific buttons rather than sitting next to them. |
 
 Actions render as `<button>` and destinations as `<a>`. That is deliberate: a
 print button is not a link to anywhere, and assistive technology announces the
@@ -70,7 +70,8 @@ inlines the same icon and tints it correctly. This is a known limitation of the
 editor components package, documented in
 [`guides/work-with-icons.md`](../../../guides/work-with-icons.md).
 
-**Copy Link copies nothing.** Check whether the theme set `link.copyText` to an
+**Copy Link copies nothing and shows no confirmation.** The browser refused
+clipboard access (it needs HTTPS). If it confirms but the clipboard is empty, check whether the theme set `link.copyText` to an
 empty string.
 
 **The network I want is not in the dropdown.** The theme has restricted

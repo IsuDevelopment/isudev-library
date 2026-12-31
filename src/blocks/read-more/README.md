@@ -18,7 +18,7 @@ Everything else is optional.
 | **Heading level** | Block toolbar → heading dropdown | H3 | H2–H6, or *Paragraph* to render the title as a plain `div` instead of a heading. Use Paragraph when the card sits inside a section that already has its own heading — several cards each claiming an H2 makes a mess of the document outline. |
 | **Show image** | Sidebar → *Read More settings* | on | Whether the card has an image at all. |
 | **Read more badge** | Sidebar → *Read More settings* | off | A small label above the title. Its text is editable in the canvas; the placeholder is "Read more". |
-| **Use custom title** | Sidebar → *Read More settings* | off | Off, the card shows the linked page's own title, so it stays in step when that page is renamed. On, you type the title yourself in the canvas. |
+| **Use custom title** | Sidebar → *Read More settings* | off | Off, the card shows the linked page's own title, so it stays in step when that page is renamed. On, you type the title yourself in the canvas. Formatting inside a page title is shown as plain text. |
 | **Additional text** | Sidebar → *Read More settings* | off | Supporting text below the title, editable in the canvas. |
 | The image | Canvas, once *Show image* is on | featured image | Click it to choose or replace an image. With nothing chosen, the card falls back to the linked post's featured image. |
 

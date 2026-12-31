@@ -121,7 +121,7 @@ export default function App() {
 		{ name: 'blocks', title: __('Blocks', 'isudev-library') },
 		{ name: 'extensions', title: __('Extensions', 'isudev-library') },
 		{ name: 'dashboard', title: __('Dashboard', 'isudev-library') },
-		{ name: 'settings', title: __('Settings', 'isudev-library') },
+		{ name: 'diagnostics', title: __('Diagnostics', 'isudev-library') },
 	];
 
 	const renderTab = (tab) => {
@@ -173,7 +173,18 @@ export default function App() {
 				</div>
 			)}
 
-			<TabPanel className="isudev-admin__tabs" tabs={tabs}>
+			<TabPanel
+				className="isudev-admin__tabs"
+				tabs={tabs}
+				initialTabName={
+					tabs.find(({ name }) => `#${name}` === window.location.hash)
+						?.name
+				}
+				// Reloading, or coming back from a link, returns to the same tab.
+				onSelect={(name) =>
+					window.history.replaceState(null, '', `#${name}`)
+				}
+			>
 				{renderTab}
 			</TabPanel>
 		</div>

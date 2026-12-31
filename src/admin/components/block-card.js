@@ -16,10 +16,11 @@ import { sprintf, __ } from '@wordpress/i18n';
  * page-level "disabling removes it entirely" notice — only the locked
  * states, which differ block to block, are worth calling out here.
  *
- * @param {Object} block Block payload from the REST endpoint.
+ * @param {Object}   block  Block payload from the REST endpoint.
+ * @param {Function} nameOf Slug to title.
  * @return {string} Explanation shown under the toggle, or '' when unlocked.
  */
-function stateNotice(block) {
+function stateNotice(block, nameOf) {
 	switch (block.source) {
 		case 'code':
 			return __(
@@ -33,16 +34,22 @@ function stateNotice(block) {
 			);
 		case 'dependency':
 			return sprintf(
-				/* translators: %s: comma-separated list of block slugs. */
+				/* translators: %s: comma-separated list of block titles. */
 				__('Requires: %s. Enable those first.', 'isudev-library'),
-				block.requires.join(', ')
+				block.requires.map(nameOf).join(', ')
 			);
 		default:
 			return '';
 	}
 }
 
-export default function BlockCard({ block, onToggle, isParent, compact }) {
+export default function BlockCard({
+	block,
+	nameOf,
+	onToggle,
+	compact,
+	children,
+}) {
 	const TitleTag = compact ? 'h4' : 'h2';
 
 	return (
@@ -60,17 +67,13 @@ export default function BlockCard({ block, onToggle, isParent, compact }) {
 						<span className="isudev-admin__badge">
 							<code>{block.name}</code>
 						</span>
-						{isParent && (
-							<span className="isudev-admin__badge is-parent">
-								{__('Parent', 'isudev-library')}
-							</span>
-						)}
 					</Flex>
 					{block.description && (
 						<p className="isudev-admin__card-description">
 							{block.description}
 						</p>
 					)}
+					{children}
 				</FlexBlock>
 				<FlexItem className="isudev-admin__card-controls">
 					<ToggleControl
@@ -82,7 +85,7 @@ export default function BlockCard({ block, onToggle, isParent, compact }) {
 						}
 						checked={block.enabled}
 						disabled={block.locked}
-						help={stateNotice(block)}
+						help={stateNotice(block, nameOf)}
 						onChange={(next) => onToggle(block, next)}
 					/>
 				</FlexItem>

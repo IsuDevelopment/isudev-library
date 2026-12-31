@@ -30,6 +30,7 @@ function getShareControl(target) {
  * Open a URL in a centered popup window.
  *
  * @param {string} url
+ * @return {Window|null} The popup, or null when the browser blocked it.
  */
 function openPopup(url) {
 	const left = Math.round(
@@ -39,21 +40,24 @@ function openPopup(url) {
 		window.screenY + (window.outerHeight - POPUP_HEIGHT) / 2
 	);
 	const options = `width=${POPUP_WIDTH},height=${POPUP_HEIGHT},top=${top},left=${left},toolbar=no,location=no,resizable=yes,scrollbars=yes`;
-	window.open(url, '_blank', options);
+	return window.open(url, '_blank', options);
 }
 
 /**
- * Copy text to clipboard with fallback for older browsers.
+ * Copy text to clipboard, with a fallback for older or stricter browsers.
  *
  * @param {string} text
  * @return {Promise<void>}
  */
 async function copyToClipboard(text) {
 	if (navigator.clipboard && navigator.clipboard.writeText) {
-		return navigator.clipboard.writeText(text);
+		try {
+			return await navigator.clipboard.writeText(text);
+		} catch {
+			// Refused, e.g. inside an iframe: try the old way below.
+		}
 	}
 
-	// Fallback for older browsers.
 	const textArea = document.createElement('textarea');
 	textArea.value = text;
 	textArea.setAttribute('readonly', '');
@@ -63,7 +67,9 @@ async function copyToClipboard(text) {
 	textArea.select();
 
 	try {
-		document.execCommand('copy');
+		if (!document.execCommand('copy')) {
+			throw new Error('Copy refused');
+		}
 	} finally {
 		document.body.removeChild(textArea);
 	}
@@ -79,6 +85,8 @@ async function copyToClipboard(text) {
  * @param {string}      message
  */
 function showMessage(button, message) {
+	button.querySelector('.isudev-share__network-message')?.remove();
+
 	const el = document.createElement('span');
 	el.className = 'isudev-share__network-message';
 	el.setAttribute('role', 'status');
@@ -103,11 +111,12 @@ function handleClick(event) {
 
 	const network = control.dataset.network;
 
-	// Popup networks: facebook, x, linkedin. These are anchors, so the
-	// default navigation has to be stopped explicitly.
+	// Popup networks: facebook, x, linkedin. A blocked popup falls through to
+	// the anchor's own navigation (a new tab).
 	if (POPUP_NETWORKS.has(network)) {
-		event.preventDefault();
-		openPopup(control.href);
+		if (openPopup(control.href)) {
+			event.preventDefault();
+		}
 		return;
 	}
 
@@ -116,11 +125,14 @@ function handleClick(event) {
 		const text = control.dataset.copyText || '';
 		const message = control.dataset.message;
 
-		copyToClipboard(text).then(() => {
-			if (message) {
-				showMessage(control, message);
-			}
-		});
+		copyToClipboard(text)
+			.then(() => {
+				if (message) {
+					showMessage(control, message);
+				}
+			})
+			// Refused by the browser: no confirmation, since nothing was copied.
+			.catch(() => {});
 		return;
 	}
 
@@ -134,12 +146,14 @@ function handleClick(event) {
 				})
 				.catch(() => {});
 		} else {
-			copyToClipboard(window.location.href).then(() => {
-				const message = control.dataset.message;
-				if (message) {
-					showMessage(control, message);
-				}
-			});
+			copyToClipboard(window.location.href)
+				.then(() => {
+					const message = control.dataset.message;
+					if (message) {
+						showMessage(control, message);
+					}
+				})
+				.catch(() => {});
 		}
 		return;
 	}

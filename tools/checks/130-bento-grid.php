@@ -66,3 +66,23 @@ Checks::true( 'card_style: contains the desktop row span', false !== strpos( $ca
 Checks::is( 'card_style: omits a device with no row span', false !== strpos( $card_style_full, '--grid-row-mobile' ), false );
 
 Checks::is( 'card_style: no spans at all yields an empty string', card_style( array(), array() ), '' );
+
+/*
+ * With the grid's columns known, a span is capped at them; a tablet without a
+ * span of its own uses the desktop one, as the stylesheet does.
+ */
+$capped = card_style(
+	array(
+		'desktop' => array( 'span' => 6 ),
+		'mobile'  => array( 'span' => 4 ),
+	),
+	array(),
+	array(
+		'desktop' => 6,
+		'tablet'  => 4,
+		'mobile'  => 2,
+	)
+);
+Checks::true( 'card_style: a span that fits is kept', false !== strpos( $capped, '--grid-col-desktop: span 6' ) );
+Checks::true( 'card_style: tablet falls back to the desktop span, capped', false !== strpos( $capped, '--grid-col-tablet: span 4' ) );
+Checks::true( 'card_style: mobile span is capped', false !== strpos( $capped, '--grid-col-mobile: span 2' ) );

@@ -114,18 +114,6 @@
 			background: none;
 			color: inherit;
 		}
-
-		&.is-parent {
-			padding-inline: 0.5rem;
-			font-size: 0.6875rem;
-			font-weight: 600;
-			letter-spacing: 0.02em;
-			text-transform: uppercase;
-			color: #646970;
-			background: none;
-			border: 1px solid #dcdcde;
-			border-radius: 9px;
-		}
 	}
 
 	&__card-description {
@@ -167,6 +155,37 @@
 
 	&__inner-blocks.is-parent-disabled {
 		opacity: 0.55;
+	}
+
+	&__inner-blocks > summary {
+		display: list-item;
+		list-style-position: inside;
+		cursor: pointer;
+	}
+
+	&__usage {
+		margin: 0.5rem 0 0;
+		color: #646970;
+
+		> summary {
+			width: fit-content;
+			cursor: pointer;
+		}
+	}
+
+	&__places {
+		margin: 0.5rem 0 0;
+		padding-inline-start: 1.25rem;
+		list-style: disc;
+	}
+
+	&__places + .components-flex {
+		margin-top: 1.5rem;
+	}
+
+	&__place-type {
+		color: #646970;
+		font-size: 0.75rem;
 	}
 
 	&__group-header {

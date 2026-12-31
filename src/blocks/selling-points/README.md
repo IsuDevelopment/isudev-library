@@ -17,7 +17,7 @@ children; add or remove points like any other inner block.
 
 | Setting | Where | Default | What it does |
 | --- | --- | --- | --- |
-| **Animate in** | Sidebar → *Settings* | off | Reveals each point with a staggered fade/slide as the block scrolls into view. |
+| **Animate in** | Sidebar → *Settings* | off | Reveals each point with a staggered fade/slide as the block scrolls into view. Without JavaScript the points are simply visible. |
 | **Render titles as headings** | Sidebar → *Settings* | off | When on, each point's title is a real heading element at the chosen level; otherwise it's a plain, non-heading element. |
 | Heading level | Block toolbar (shown only when the above is on) | H2 | The level every point's title renders at. |
 | **Icon size** | Sidebar → *Settings* (shown only when icons are enabled) | 28 | Size in pixels for every point's icon. |

@@ -84,7 +84,7 @@ $inner = \sprintf(
 	$figure,
 	$badge,
 	$title_tag,
-	\esc_html( $card_title ),
+	\esc_html( \wp_strip_all_tags( $card_title ) ),
 	$additional,
 	$arrow
 );
